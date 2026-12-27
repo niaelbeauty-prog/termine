@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAN Beauty | Make-up Studio & Online-Terminbuchung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Edle Typografie: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        nude: {
+                            50: '#fffafb',
+                            100: '#fdf2f8',
+                            200: '#fce7f3',
+                            300: '#fbcfe8',
+                        },
+                        rosebrand: {
+                            DEFAULT: '#ec4899',
+                            deep: '#db2777',
+                            soft: '#f472b6',
+                        },
+                        ink: {
+                            DEFAULT: '#18181b',
+                            muted: '#52525b',
+                            subtle: '#71717a',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 50px -15px rgba(236, 72, 153, 0.12)',
+                        'subtle': '0 4px 24px -6px rgba(24, 24, 27, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fffafb;
+            color: #18181b;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-header {
+            background: rgba(255, 250, 251, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .editorial-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #fce7f3;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .editorial-card:hover {
+            border-color: #fbcfe8;
+            box-shadow: 0 20px 45px -15px rgba(236, 72, 153, 0.14);
+            transform: translateY(-2px);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: toastSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* Feine Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #fffafb; }
+        ::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-nude-200 selection:text-rosebrand-deep">
+
+    <!-- ========================================== -->
+    <!-- 1. SAUBERER, RUHIGER HEADER (KEIN ADMIN!)  -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-nude-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo + Studio Name -->
+            <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+                <div id="header-logo" class="w-11 h-11 rounded-2xl bg-white border border-nude-200 p-1.5 flex items-center justify-center overflow-hidden shadow-subtle transition-transform duration-300 group-hover:scale-105">
+                    <!-- Logo wird per JS eingesetzt -->
+                </div>
+                <div class="flex flex-col">
+                    <span id="header-title" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-none">EAN Beauty</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-rosebrand font-medium mt-1">Make-up Atelier</span>
+                </div>
+            </a>
+
+            <!-- Minimalistische Navigation -->
+            <nav class="flex items-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium text-ink-muted">
+                <a href="#leistungen" class="hover:text-rosebrand transition-colors hidden sm:inline">Leistungen</a>
+                <a href="#kontakt" class="hover:text-rosebrand transition-colors hidden sm:inline">Kontakt</a>
+                <a href="#termine" class="px-5 py-2.5 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white font-semibold tracking-wide shadow-sm hover:shadow-editorial transition-all duration-300">
+                    Termine
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HAUPTINHALT                                -->
+    <!-- ========================================== -->
+    <main id="top" class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- 2. LUXURIÖSER HERO-BEREICH                 -->
+        <!-- ========================================== -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-nude-100/80 via-nude-50 to-nude-50 pt-14 pb-20 sm:pt-20 sm:pb-28">
+            <!-- Zarte dekorative Glows -->
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-nude-200/40 blur-3xl"></div>
+
+            <div class="relative max-w-3xl mx-auto px-5 sm:px-8 text-center animate-fade-up">
+                <!-- Zentriertes Lotus-EAN-Logo -->
+                <div id="hero-logo" class="w-44 h-36 sm:w-56 sm:h-44 mx-auto mb-6 flex items-center justify-center">
+                    <!-- Logo via JS -->
+                </div>
+
+                <!-- Edler Untertitel -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-nude-200 text-rosebrand-deep text-[11px] font-semibold uppercase tracking-[0.2em] mb-6 shadow-subtle">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rosebrand"></span>
+                    Exklusive Make-up Termine
+                </div>
+
+                <h1 id="hero-title" class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-ink tracking-tight leading-[1.08] mb-6">
+                    EAN Beauty
+                </h1>
+
+                <p id="hero-subtitle" class="text-sm sm:text-base md:text-lg text-ink-muted font-light leading-relaxed max-w-xl mx-auto mb-10">
+                    Zeitlose Eleganz, makellose Hautbilder und maßgeschneiderte Looks für deinen besonderen Anlass – von dezentem Tages-Make-up bis zum strahlenden Braut-Styling.
+                </p>
+
+                <!-- Klare CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="#termine" class="w-full sm:w-auto px-9 py-4 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-sm font-semibold tracking-wide shadow-editorial transition-all duration-300">
+                        Termin buchen
+                    </a>
+                    <a href="#leistungen" class="w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-nude-100 text-ink border border-nude-300 text-sm font-medium tracking-wide transition-all duration-300">
+                        Leistungen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. ÜBER / INFOS-LEISTE (3 HIGHLIGHT-KARTEN)-->
+        <!-- ========================================== -->
+        <section class="py-6 sm:py-10 bg-nude-50">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Individuelle Beratung</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Jeder Look wird präzise auf deinen Hauttyp, deine Gesichtszüge und deinen persönlichen Stil abgestimmt.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Premium-Produkte</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Hochwertige, langanhaltende Texturen für ein schwereloses Gefühl und makellose Fototauglichkeit.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Wohlfühl-Atmosphäre</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Ruhige, persönliche Termine mit viel Zeit für deine Wünsche in einem stilvollen Umfeld.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. LEISTUNGEN & PREISE                     -->
+        <!-- ========================================== -->
+        <section id="leistungen" class="py-16 sm:py-24 bg-nude-50">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Das Angebot</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mt-2.5 mb-3">Leistungen & Preise</h2>
+                    <p class="text-sm text-ink-muted">Wähle deine Wunschleistung – sie wird automatisch für deine Terminbuchung vorgemerkt.</p>
+                </div>
+
+                <div id="client-services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamisch via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. INTERAKTIVER TERMINKALENDER & BUCHUNG   -->
+        <!-- ========================================== -->
+        <section id="termine" class="py-16 sm:py-24 bg-gradient-to-b from-nude-100/70 via-nude-100/40 to-nude-50 border-y border-nude-200/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Online-Buchung</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mt-2.5 mb-3">Wähle deinen Wunschtermin</h2>
+                    <p class="text-sm text-ink-muted">Rosa markierte Tage zeigen freie Termine. Wähle Tag und Uhrzeit und trage dich direkt ein.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                    <!-- Monatskalender -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <button onclick="changeMonth(-1)" class="w-10 h-10 rounded-full border border-nude-200 text-ink hover:bg-nude-100 hover:text-rosebrand flex items-center justify-center transition-colors" aria-label="Vorheriger Monat">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <h3 id="client-month-label" class="font-serif text-2xl sm:text-3xl font-semibold text-ink capitalize">Monat Jahr</h3>
+                            <button onclick="changeMonth(1)" class="w-10 h-10 rounded-full border border-nude-200 text-ink hover:bg-nude-100 hover:text-rosebrand flex items-center justify-center transition-colors" aria-label="Nächster Monat">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink-subtle uppercase tracking-wider mb-3">
+                            <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+                        </div>
+
+                        <div id="client-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                            <!-- Kalendertage via JS -->
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-5 mt-6 pt-5 border-t border-nude-200/70 text-xs text-ink-muted">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-nude-100 border border-rosebrand/60"></span> Freie Termine</span>
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rosebrand"></span> Ausgewählt</span>
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-zinc-100 border border-zinc-200"></span> Belegt</span>
+                        </div>
+                    </div>
+
+                    <!-- Uhrzeiten & Buchungsformular -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Uhrzeiten -->
+                        <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-7">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Verfügbare Zeiten</span>
+                            <h4 id="client-selected-date" class="font-serif text-2xl font-semibold text-ink mt-1 mb-5">Bitte Tag wählen</h4>
+                            <div id="client-slots-list" class="grid grid-cols-2 sm:grid-cols-2 gap-2.5">
+                                <!-- Uhrzeit-Buttons via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Buchungsformular -->
+                        <div id="inline-booking-card" class="bg-white rounded-3xl border border-nude-200 shadow-editorial p-6 sm:p-7">
+                            <div id="booking-form-wrapper">
+                                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Termin anfragen</span>
+                                <h4 class="font-serif text-2xl font-semibold text-ink mt-1 mb-4">Deine Angaben</h4>
+
+                                <!-- Gewählter Termin Chip -->
+                                <div id="selected-slot-chip" class="mb-4 px-4 py-2.5 rounded-2xl bg-nude-100/80 border border-nude-200 text-xs font-medium text-ink flex items-center justify-between gap-2">
+                                    <span>Bitte oben eine freie Uhrzeit wählen</span>
+                                    <span class="w-2 h-2 rounded-full bg-nude-300"></span>
+                                </div>
+
+                                <form onsubmit="submitInlineBooking(event)" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Gewünschte Leistung *</label>
+                                        <select id="book-service" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Dein Name *</label>
+                                        <input type="text" id="book-name" required placeholder="z. B. Sara M." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Telefonnummer / WhatsApp *</label>
+                                        <input type="tel" id="book-phone" required placeholder="z. B. +49 170 ..." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Optionale Notiz</label>
+                                        <textarea id="book-note" rows="2" placeholder="Anlass, Wünsche, Hauttyp..." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors"></textarea>
+                                    </div>
+                                    <button type="submit" id="book-submit-btn" class="w-full py-3.5 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-sm font-semibold tracking-wide shadow-editorial transition-all duration-300 mt-1">
+                                        Termin verbindlich anfragen
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Bestätigungsansicht nach Buchung -->
+                            <div id="booking-success-view" class="hidden text-center py-6 space-y-4">
+                                <div class="w-14 h-14 mx-auto rounded-full bg-nude-100 border border-nude-300 flex items-center justify-center text-rosebrand">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif text-3xl font-semibold text-ink">Vielen Dank!</h4>
+                                    <p id="booking-success-text" class="text-sm text-ink-muted mt-2 leading-relaxed"></p>
+                                </div>
+                                <button onclick="resetBookingForm()" class="px-6 py-2.5 rounded-full bg-nude-100 hover:bg-nude-200 text-rosebrand-deep text-xs font-semibold transition-colors">
+                                    Weiteren Termin ansehen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. KONTAKT-SEKTION                         -->
+        <!-- ========================================== -->
+        <section id="kontakt" class="py-16 sm:py-24 bg-nude-50">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="editorial-card rounded-[2rem] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Persönlich für dich da</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Rücksprache & Kontakt</h2>
+                        <p id="client-notes" class="text-sm text-ink-muted leading-relaxed whitespace-pre-line pt-1"></p>
+                    </div>
+                    <div class="md:col-span-5 bg-nude-100/70 rounded-3xl border border-nude-200 p-6 sm:p-7 space-y-5">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold">Leitung & Rücksprache</span>
+                                <span id="client-contact-name" class="font-serif text-2xl font-semibold text-ink">Alhala Nazari</span>
+                            </div>
+                            <div class="pt-2 border-t border-nude-200/80">
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold mb-0.5">E-Mail</span>
+                                <a id="client-contact-email-link" href="mailto:niaelbeuty@gmail.com" class="text-rosebrand-deep font-medium hover:underline break-all">niaelbeuty@gmail.com</a>
+                            </div>
+                            <div class="pt-2 border-t border-nude-200/80">
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold mb-0.5">Telefon / WhatsApp</span>
+                                <a id="client-contact-phone-link" href="tel:+4915904971782" class="text-ink font-semibold hover:text-rosebrand transition-colors">+49 1590 4971782</a>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <a id="btn-call" href="tel:+4915904971782" class="py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold text-center transition-colors">
+                                Anrufen
+                            </a>
+                            <button type="button" onclick="copyPhone()" class="py-3 rounded-full bg-white hover:bg-nude-200/50 text-ink border border-nude-300 text-xs font-semibold text-center transition-colors">
+                                Nr. kopieren
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7. DEZENTER FOOTER (MIT ADMIN-LOGIN)       -->
+    <!-- ========================================== -->
+    <footer class="bg-white border-t border-nude-200/80 py-9">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
+            <div class="flex items-center gap-3">
+                <div id="footer-logo" class="w-8 h-8 rounded-xl bg-nude-100 border border-nude-200 p-1 flex items-center justify-center overflow-hidden"></div>
+                <span>© <span id="footer-year"></span> <strong id="footer-title" class="text-ink font-medium">EAN Beauty</strong>. Alle Rechte vorbehalten.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <span id="footer-contact-name">Alhala Nazari</span>
+                <button onclick="openLoginModal()" class="text-[11px] text-zinc-400 hover:text-rosebrand transition-colors underline underline-offset-4">
+                    Admin-Login
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- ADMIN LOGIN MODAL                          -->
+    <!-- ========================================== -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl border border-nude-200 shadow-2xl max-w-sm w-full p-7">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Geschützter Bereich</span>
+                    <h3 class="font-serif text-3xl font-semibold text-ink">Admin-Login</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="w-9 h-9 rounded-full bg-nude-100 text-ink-muted hover:text-ink flex items-center justify-center transition-colors">✕</button>
+            </div>
+            <p class="text-xs text-ink-muted mb-5">Bitte gib dein Passwort ein, um Termine, Leistungen und das Studio-Design zu verwalten.</p>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <input type="password" id="login-pin-input" required placeholder="Passwort eingeben" autocomplete="current-password" class="w-full px-4 py-3 rounded-2xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:ring-2 focus:ring-rosebrand/20 focus:border-rosebrand">
+                <p id="login-error" class="hidden text-xs text-rose-600 font-medium">Das Passwort ist leider nicht korrekt.</p>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-3 rounded-full border border-nude-200 text-ink-muted text-xs font-semibold hover:bg-nude-100 transition-colors">Abbrechen</button>
+                    <button type="submit" class="flex-1 py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold transition-colors">Einloggen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VERSTECKTES ADMIN-DASHBOARD (MODAL/OVERLAY)-->
+    <!-- ========================================== -->
+    <div id="admin-overlay" class="hidden fixed inset-0 z-50 bg-nude-50 overflow-y-auto">
+        <!-- Admin Topbar -->
+        <div class="sticky top-0 z-20 glass-header border-b border-nude-200 px-5 sm:px-8 h-20 flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Administration</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-none">Studio verwalten</h2>
+            </div>
+            <button onclick="logoutAdmin()" class="px-5 py-2.5 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold tracking-wide transition-colors">
+                Ausloggen
+            </button>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8">
+            <!-- 4 klare Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button id="tab-btn-bookings" onclick="setAdminTab('bookings')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand text-white shadow-sm">
+                    Buchungen (<span id="admin-bookings-count">0</span>)
+                </button>
+                <button id="tab-btn-calendar" onclick="setAdminTab('calendar')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Kalender verwalten
+                </button>
+                <button id="tab-btn-services" onclick="setAdminTab('services')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Leistungen & Texte
+                </button>
+                <button id="tab-btn-settings" onclick="setAdminTab('settings')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Logo & PIN
+                </button>
+            </div>
+
+            <!-- TAB 1: Buchungen -->
+            <div id="tab-panel-bookings" class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                <h3 class="font-serif text-2xl font-semibold text-ink mb-5">Eingegangene Kundentermine</h3>
+                <div id="admin-all-bookings" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 2: Kalender verwalten -->
+            <div id="tab-panel-calendar" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <button onclick="changeMonth(-1)" class="w-9 h-9 rounded-full border border-nude-200 hover:bg-nude-100 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <h3 id="admin-month-label" class="font-serif text-2xl font-semibold text-ink capitalize">Monat Jahr</h3>
+                        <button onclick="changeMonth(1)" class="w-9 h-9 rounded-full border border-nude-200 hover:bg-nude-100 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink-subtle uppercase mb-2">
+                        <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+                    </div>
+                    <div id="admin-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6">
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Gewählter Tag</span>
+                    <h4 id="admin-selected-date" class="font-serif text-2xl font-semibold text-ink mt-0.5 mb-4">Tag wählen</h4>
+                    <form onsubmit="adminAddSlot(event)" class="flex gap-2 mb-5">
+                        <input type="time" id="admin-slot-time" value="14:00" required class="flex-1 px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold">+ Slot</button>
+                    </form>
+                    <div id="admin-slots-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Leistungen & Texte -->
+            <div id="tab-panel-services" class="hidden space-y-6">
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-5">Studio-Texte & Kontaktdaten</h3>
+                    <form onsubmit="adminSaveSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Studio-Name</label>
+                            <input type="text" id="set-title" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Hero-Begrüßungstext</label>
+                            <textarea id="set-subtitle" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Hinweise im Kontaktbereich</label>
+                            <textarea id="set-notes" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Leitung</label>
+                                <input type="text" id="set-contact-name" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">E-Mail</label>
+                                <input type="email" id="set-contact-email" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Telefon</label>
+                                <input type="text" id="set-contact-phone" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                        </div>
+                        <button type="submit" class="px-7 py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold">
+                            Änderungen speichern
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-4">Neue Leistung hinzufügen</h3>
+                    <form onsubmit="adminAddService(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <input type="text" id="new-svc-name" required placeholder="Name (z. B. Wimpern & Styling)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-price" required placeholder="Preis (z. B. 45 €)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-duration" required placeholder="Dauer (z. B. 30 Min.)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-desc" required placeholder="Kurze Beschreibung..." class="sm:col-span-2 px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold">+ Hinzufügen</button>
+                    </form>
+                    <h4 class="font-serif text-xl font-semibold text-ink mb-3">Aktuelle Leistungen</h4>
+                    <div id="admin-services-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Logo & PIN -->
+            <div id="tab-panel-settings" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8 text-center">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-1">Studio-Logo</h3>
+                    <p class="text-xs text-ink-muted mb-5">Lade dein Logo hoch. Es wird automatisch auf max. 400px komprimiert, dauerhaft gespeichert und sofort im Header, Hero & Footer aktualisiert.</p>
+                    <div id="admin-logo-preview" class="w-44 h-36 mx-auto mb-5 rounded-2xl bg-nude-100/70 border border-nude-200 p-3 flex items-center justify-center overflow-hidden"></div>
+                    <div class="space-y-2.5">
+                        <label class="block w-full cursor-pointer py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold transition-colors">
+                            Eigenes Logo hochladen
+                            <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="resetLogo()" class="w-full py-2.5 rounded-full border border-nude-200 text-ink-muted hover:bg-nude-100 text-xs font-medium transition-colors">
+                            Standard-Logo wiederherstellen
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-ink mb-1">PIN / Passwort ändern</h3>
+                        <p class="text-xs text-ink-muted mb-5">Lege hier ein neues Passwort für deinen geschützten Admin-Bereich fest.</p>
+                        <form onsubmit="adminChangePin(event)" class="space-y-3.5">
+                            <input type="password" id="new-admin-pin" minlength="6" required placeholder="Neues Passwort (min. 6 Zeichen)" class="w-full px-4 py-3 rounded-2xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            <button type="submit" class="w-full py-3 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold transition-colors">
+                                Passwort speichern
+                            </button>
+                        </form>
+                    </div>
+                    <p class="text-[11px] text-ink-subtle mt-6 pt-4 border-t border-nude-200/70">
+                        Änderungen werden lokal im Browser sowie – sobald angebunden – in Echtzeit online gespeichert.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST BENACHRICHTIGUNG                     -->
+    <!-- ========================================== -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 toast-enter">
+        <span class="w-2 h-2 rounded-full bg-rosebrand"></span>
+        <span id="toast-msg">Gespeichert</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE & ANWENDUNGSLOGIK                 -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, updatePassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, collection, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // HIER deine Firebase-Daten eintragen
+        const firebaseConfig = {
+            apiKey: "AIzaSyCWFPeM4jkHc_f577ZQvQwk1MAUsRS54nQ",
+            authDomain: "niael-ec789.firebaseapp.com",
+            projectId: "niael-ec789",
+            appId: "1:323021159482:web:7f76da539ff2c12eee0903"
+        };
+        const ADMIN_EMAIL = "niaelbeuty@gmail.com"; // Login-E-Mail des Admins
+
+        const STORAGE_KEY = 'ean_beauty_studio_v2';
+
+        // Feines, symmetrisches Lotus-EAN-SVG-Logo auf transparentem Grund
+        const DEFAULT_LOGO_SVG = `
+        <svg viewBox="0 0 360 260" class="w-full h-full object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#ec4899" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M180 134 C162 108 162 72 180 42 C198 72 198 108 180 134 Z"/>
+                <path d="M180 134 C148 120 134 86 148 56 C160 76 169 100 180 134 Z"/>
+                <path d="M180 134 C212 120 226 86 212 56 C200 76 191 100 180 134 Z"/>
+                <path d="M180 134 C132 130 104 104 112 74 C132 84 152 104 180 134 Z"/>
+                <path d="M180 134 C228 130 256 104 248 74 C228 84 208 104 180 134 Z"/>
+                <path d="M180 134 C122 142 86 126 82 102 C110 104 142 116 180 134 Z"/>
+                <path d="M180 134 C238 142 274 126 278 102 C250 104 218 116 180 134 Z"/>
+                <path d="M180 134 C148 152 102 154 68 142 C56 138 50 148 56 156" stroke-width="2.6"/>
+                <path d="M114 149 C102 138 90 136 84 146 C94 154 104 154 114 149 Z" stroke-width="2.4" fill="#fdf2f8"/>
+                <path d="M180 134 C212 152 258 154 292 142 C304 138 310 148 304 156" stroke-width="2.6"/>
+                <path d="M246 149 C258 138 270 136 276 146 C266 154 256 154 246 149 Z" stroke-width="2.4" fill="#fdf2f8"/>
+            </g>
+            <g stroke="#ec4899" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M138 184 L100 184 L100 232 L138 232"/>
+                <path d="M100 208 L132 208"/>
+                <path d="M158 232 L180 184 L202 232"/>
+                <path d="M166 216 L194 216"/>
+                <path d="M222 232 L222 184 L260 232 L260 184"/>
+            </g>
+        </svg>`;
+
+        const MONTH_NAMES = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+        function formatDateKey(y, m, d) {
+            return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        function formatDateDE(key) {
+            if (!key) return '';
+            const [y, m, d] = key.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        function getDefaultState() {
+            return {
+                title: 'EAN Beauty',
+                subtitle: 'Zeitlose Eleganz, makellose Hautbilder und maßgeschneiderte Looks für deinen besonderen Anlass – von dezentem Tages-Make-up bis zum strahlenden Braut-Styling.',
+                notes: 'Bitte komme möglichst ungeschminkt und mit gepflegter Haut zu deinem Termin.\nKostenlose Stornierung oder Umbuchung bis 24 Stunden vorher möglich.\nFür Braut-Pakete und individuelle Rücksprachen erreichst du mich jederzeit direkt.',
+                contactName: 'Alhala Nazari',
+                contactEmail: 'niaelbeuty@gmail.com',
+                contactPhone: '+49 1590 4971782',
+                customLogo: null,
+                services: [
+                    { id: 'svc-1', name: 'Tages-Make-up', price: '65 €', duration: '45 Min.', description: 'Frischer, strahlender Look für Business, Shootings oder deinen Alltag.' },
+                    { id: 'svc-2', name: 'Abend- / Glam-Make-up', price: '85 €', duration: '60 Min.', description: 'Ausdrucksstarkes Event-Make-up mit perfektem Glow und langem Halt.' },
+                    { id: 'svc-3', name: 'Braut-Make-up inkl. Probe', price: '220 €', duration: '120 Min.', description: 'Individuelles Probetermin-Styling und makelloses Hochzeits-Make-up am großen Tag.' },
+                    { id: 'svc-4', name: 'Wimpern & Styling', price: '45 €', duration: '30 Min.', description: 'Dezent gesetzte Einzelwimpern und perfektes Finish für deinen Blick.' }
+                ],
+                schedule: {}
+            };
+        }
+
+        let state = getDefaultState();
+        let isAdminLoggedIn = false;
+        const today = new Date();
+        let viewYear = today.getFullYear();
+        let viewMonth = today.getMonth();
+        let selectedDateKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+        let selectedSlot = null; // { dateKey, slotId, time }
+
+        let db = null, auth = null, slots = [], bookings = {}, stopBookings = null;
+
+        function rebuildSchedule() {
+            const schedule = {};
+            [...slots].sort((a, b) => a.time.localeCompare(b.time)).forEach(s => {
+                (schedule[s.date] ||= []).push({ id: s.id, time: s.time, status: s.status, booking: bookings[s.id] || null });
+            });
+            state.schedule = schedule;
+            renderAll();
+        }
+
+        function initFirebase() {
+            if (firebaseConfig.apiKey === 'HIER_EINTRAGEN') {
+                showToast('Datenbank noch nicht eingerichtet.');
+                return;
+            }
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            const fail = err => { console.warn(err); showToast('Verbindung zur Datenbank fehlgeschlagen.'); };
+
+            onSnapshot(doc(db, 'studio', 'main'), snap => {
+                if (!snap.exists()) return;
+                state = { ...getDefaultState(), ...snap.data(), schedule: state.schedule };
+                renderAll();
+                if (isAdminLoggedIn) populateSettingsForm();
+            }, fail);
+            onSnapshot(collection(db, 'slots'), snap => {
+                slots = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                rebuildSchedule();
+            }, fail);
+            // Kundendaten werden nur für den angemeldeten Admin geladen
+            onAuthStateChanged(auth, user => {
+                if (stopBookings) stopBookings();
+                stopBookings = null;
+                bookings = {};
+                isAdminLoggedIn = !!user;
+                if (user) stopBookings = onSnapshot(collection(db, 'bookings'), snap => {
+                    bookings = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+                    rebuildSchedule();
+                }, fail);
+                else rebuildSchedule();
+            });
+        }
+
+        async function guard(action) {
+            try {
+                if (!db) throw new Error('nicht eingerichtet');
+                await action();
+            } catch (e) {
+                console.warn(e);
+                showToast('Speichern fehlgeschlagen.');
+                throw e;
+            }
+        }
+
+        function persistState() {
+            const { schedule, ...studio } = state;
+            return guard(() => setDoc(doc(db, 'studio', 'main'), studio));
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+        }
+
+        function compressImage(file, maxWidth = 400, quality = 0.85) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ========================
+        // RENDERING
+        // ========================
+        function renderLogos() {
+            const html = state.customLogo
+                ? `<img src="${state.customLogo}" alt="EAN Beauty Logo" class="w-full h-full object-contain rounded-xl">`
+                : DEFAULT_LOGO_SVG;
+            ['header-logo', 'hero-logo', 'footer-logo', 'admin-logo-preview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            });
+        }
+
+        function renderTexts() {
+            document.getElementById('header-title').textContent = state.title;
+            document.getElementById('hero-title').textContent = state.title;
+            document.getElementById('footer-title').textContent = state.title;
+            document.getElementById('hero-subtitle').textContent = state.subtitle;
+            document.getElementById('client-notes').textContent = state.notes;
+            document.getElementById('client-contact-name').textContent = state.contactName;
+            document.getElementById('footer-contact-name').textContent = state.contactName;
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const cleanTel = (state.contactPhone || '').replace(/[^+\d]/g, '');
+            const emailEl = document.getElementById('client-contact-email-link');
+            emailEl.href = `mailto:${state.contactEmail}`;
+            emailEl.textContent = state.contactEmail;
+
+            const phoneEl = document.getElementById('client-contact-phone-link');
+            phoneEl.href = `tel:${cleanTel}`;
+            phoneEl.textContent = state.contactPhone;
+            document.getElementById('btn-call').href = `tel:${cleanTel}`;
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('client-services-grid');
+            grid.innerHTML = state.services.map(s => `
+                <div class="editorial-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-2.5">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">${esc(s.name)}</h3>
+                            <span class="shrink-0 px-3.5 py-1 rounded-full bg-nude-100 border border-nude-200 text-rosebrand-deep text-xs font-semibold">${esc(s.price)}</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed">${esc(s.description)}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-nude-200/70 flex items-center justify-between text-xs">
+                        <span class="text-ink-subtle font-medium">Dauer: ${esc(s.duration)}</span>
+                        <button onclick="selectServiceAndScroll('${esc(s.name).replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full bg-nude-100 hover:bg-rosebrand text-rosebrand-deep hover:text-white font-semibold transition-all">
+                            Buchen →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Select im Buchungsformular befüllen
+            const select = document.getElementById('book-service');
+            const prev = select.value;
+            select.innerHTML = state.services.map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.price)})</option>`).join('');
+            if (prev && state.services.some(s => s.name === prev)) select.value = prev;
+        }
+
+        function selectServiceAndScroll(serviceName) {
+            const select = document.getElementById('book-service');
+            if (select) select.value = serviceName;
+            document.getElementById('termine').scrollIntoView({ behavior: 'smooth' });
+            showToast(`„${serviceName}“ wurde vorausgewählt.`);
+        }
+
+        function changeMonth(delta) {
+            viewMonth += delta;
+            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            renderCalendars();
+        }
+
+        function selectDate(key) {
+            selectedDateKey = key;
+            selectedSlot = null;
+            updateSelectedSlotChip();
+            renderCalendars();
+            renderClientSlots();
+            renderAdminSlots();
+        }
+
+        function renderCalendars() {
+            const label = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+            document.getElementById('client-month-label').textContent = label;
+            document.getElementById('admin-month-label').textContent = label;
+
+            const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+            const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            let cHtml = '', aHtml = '';
+            for (let i = 0; i < offset; i++) { cHtml += '<div></div>'; aHtml += '<div></div>'; }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const key = formatDateKey(viewYear, viewMonth, d);
+                const slots = state.schedule[key] || [];
+                const free = slots.filter(s => s.status === 'free').length;
+                const booked = slots.filter(s => s.status === 'booked').length;
+                const isSel = key === selectedDateKey;
+                const isToday = key === todayKey;
+
+                let cCls = 'h-11 sm:h-12 rounded-2xl text-xs sm:text-sm font-medium flex flex-col items-center justify-center transition-all ';
+                if (isSel) {
+                    cCls += 'bg-rosebrand text-white font-semibold shadow-sm';
+                } else if (free > 0) {
+                    cCls += 'bg-nude-100 text-rosebrand-deep border border-nude-300/80 hover:bg-nude-200';
+                } else {
+                    cCls += 'bg-zinc-50 text-zinc-400 hover:bg-zinc-100';
+                }
+                if (isToday && !isSel) cCls += ' ring-1 ring-rosebrand/50';
+
+                cHtml += `<button onclick="selectDate('${key}')" class="${cCls}"><span>${d}</span>${free > 0 ? `<span class="w-1 h-1 rounded-full mt-0.5 ${isSel ? 'bg-white' : 'bg-rosebrand'}"></span>` : ''}</button>`;
+
+                let aCls = 'h-11 sm:h-12 rounded-2xl text-xs sm:text-sm font-medium flex flex-col items-center justify-center border transition-all ';
+                aCls += isSel ? 'bg-rosebrand text-white border-rosebrand font-semibold'
+                    : slots.length > 0 ? 'bg-white border-nude-200 text-ink hover:border-rosebrand'
+                    : 'bg-zinc-50 border-transparent text-ink-subtle';
+
+                aHtml += `<button onclick="selectDate('${key}')" class="${aCls}"><span>${d}</span><span class="flex gap-0.5 mt-0.5">${free ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-white' : 'bg-emerald-400'}"></span>` : ''}${booked ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-amber-200' : 'bg-rosebrand'}"></span>` : ''}</span></button>`;
+            }
+
+            document.getElementById('client-calendar-grid').innerHTML = cHtml;
+            document.getElementById('admin-calendar-grid').innerHTML = aHtml;
+        }
+
+        function renderClientSlots() {
+            document.getElementById('client-selected-date').textContent = formatDateDE(selectedDateKey);
+            const slots = (state.schedule[selectedDateKey] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+            const list = document.getElementById('client-slots-list');
+
+            if (slots.length === 0) {
+                list.innerHTML = `<div class="col-span-2 p-5 rounded-2xl bg-nude-100/60 text-center text-xs text-ink-muted">Keine Termine an diesem Tag hinterlegt.</div>`;
+                return;
+            }
+
+            list.innerHTML = slots.map(slot => {
+                if (slot.status !== 'free') {
+                    return `<div class="px-4 py-3 rounded-2xl bg-zinc-50 border border-zinc-200 text-zinc-400 text-xs font-medium text-center line-through">${slot.time} Uhr</div>`;
+                }
+                const isPicked = selectedSlot && selectedSlot.slotId === slot.id && selectedSlot.dateKey === selectedDateKey;
+                return `<button onclick="pickSlot('${selectedDateKey}','${slot.id}','${slot.time}')" class="px-4 py-3 rounded-2xl text-xs font-semibold transition-all border ${isPicked ? 'bg-rosebrand text-white border-rosebrand shadow-sm' : 'bg-nude-100/60 hover:bg-nude-200 text-ink border-nude-200 hover:border-rosebrand'}">${slot.time} Uhr</button>`;
+            }).join('');
+        }
+
+        function pickSlot(dateKey, slotId, time) {
+            selectedSlot = { dateKey, slotId, time };
+            updateSelectedSlotChip();
+            renderClientSlots();
+            document.getElementById('booking-form-wrapper').classList.remove('hidden');
+            document.getElementById('booking-success-view').classList.add('hidden');
+        }
+
+        function updateSelectedSlotChip() {
+            const chip = document.getElementById('selected-slot-chip');
+            if (selectedSlot) {
+                chip.innerHTML = `<span class="text-rosebrand-deep font-semibold">${formatDateDE(selectedSlot.dateKey)} • ${selectedSlot.time} Uhr</span><span class="w-2 h-2 rounded-full bg-rosebrand"></span>`;
+            } else {
+                chip.innerHTML = `<span class="text-ink-muted">Bitte oben eine freie Uhrzeit wählen</span><span class="w-2 h-2 rounded-full bg-nude-300"></span>`;
+            }
+        }
+
+        async function submitInlineBooking(e) {
+            e.preventDefault();
+            if (!selectedSlot) {
+                showToast('Bitte wähle zuerst einen freien Tag und eine Uhrzeit.');
+                return;
+            }
+            const slot = (state.schedule[selectedSlot.dateKey] || []).find(s => s.id === selectedSlot.slotId);
+            if (!slot || slot.status !== 'free') {
+                showToast('Dieser Termin ist leider nicht mehr verfügbar.');
+                return;
+            }
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const service = document.getElementById('book-service').value;
+            const note = document.getElementById('book-note').value.trim();
+
+            try {
+                await guard(() => {
+                    const batch = writeBatch(db);
+                    batch.set(doc(db, 'bookings', slot.id), { name, phone, service, note });
+                    batch.update(doc(db, 'slots', slot.id), { status: 'booked' });
+                    return batch.commit();
+                });
+            } catch { return; }
+
+            document.getElementById('booking-success-text').textContent = `Deine Anfrage für „${service}“ am ${formatDateDE(selectedSlot.dateKey)} um ${selectedSlot.time} Uhr wurde eingetragen. Wir freuen uns auf dich!`;
+            document.getElementById('booking-form-wrapper').classList.add('hidden');
+            document.getElementById('booking-success-view').classList.remove('hidden');
+
+            selectedSlot = null;
+            updateSelectedSlotChip();
+            renderAll();
+            showToast('Termin erfolgreich eingetragen!');
+        }
+
+        function resetBookingForm() {
+            document.getElementById('book-name').value = '';
+            document.getElementById('book-phone').value = '';
+            document.getElementById('book-note').value = '';
+            document.getElementById('booking-success-view').classList.add('hidden');
+            document.getElementById('booking-form-wrapper').classList.remove('hidden');
+        }
+
+        function copyPhone() {
+            const text = state.contactPhone;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Telefonnummer kopiert: ${text}`);
+            } catch (e) {
+                showToast(text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ========================
+        // ADMIN LOGIN & PANEL
+        // ========================
+        function openLoginModal() {
+            if (isAdminLoggedIn) {
+                openAdminPanel();
+                return;
+            }
+            document.getElementById('login-pin-input').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        async function submitAdminLogin(e) {
+            e.preventDefault();
+            try {
+                await signInWithEmailAndPassword(auth, ADMIN_EMAIL, document.getElementById('login-pin-input').value);
+                isAdminLoggedIn = true;
+                closeLoginModal();
+                openAdminPanel();
+                showToast('Willkommen im Admin-Bereich.');
+            } catch {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminPanel() {
+            populateSettingsForm();
+            renderAll();
+            document.getElementById('admin-overlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function logoutAdmin() {
+            if (auth) signOut(auth);
+            isAdminLoggedIn = false;
+            document.getElementById('admin-overlay').classList.add('hidden');
+            document.body.style.overflow = '';
+            showToast('Sicher ausgeloggt.');
+        }
+
+        function setAdminTab(tab) {
+            ['bookings', 'calendar', 'services', 'settings'].forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`tab-panel-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand text-white shadow-sm';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand';
+                    panel.classList.add('hidden');
+                }
+            });
+            renderAll();
+        }
+
+        function renderAdminAllBookings() {
+            const list = [];
+            Object.keys(state.schedule).sort().forEach(key => {
+                (state.schedule[key] || []).forEach(s => {
+                    if (s.status === 'booked' && s.booking) list.push({ key, s });
+                });
+            });
+            document.getElementById('admin-bookings-count').textContent = list.length;
+            const el = document.getElementById('admin-all-bookings');
+            if (list.length === 0) {
+                el.innerHTML = `<p class="text-sm text-ink-muted text-center py-8 bg-nude-50 rounded-2xl">Aktuell keine gebuchten Termine.</p>`;
+                return;
+            }
+            el.innerHTML = list.map(({ key, s }) => `
+                <div class="p-4 sm:p-5 rounded-2xl border border-nude-200 bg-nude-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-sm space-y-0.5">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-rosebrand text-white text-[11px] font-semibold mb-1">${formatDateDE(key)} • ${s.time} Uhr</span>
+                        <p class="text-ink"><strong>${esc(s.booking.name)}</strong> — ${esc(s.booking.service)}</p>
+                        <p class="text-xs text-ink-muted">Tel: ${esc(s.booking.phone)}</p>
+                        ${s.booking.note ? `<p class="text-xs text-ink-subtle italic">Notiz: ${esc(s.booking.note)}</p>` : ''}
+                    </div>
+                    <button onclick="adminCancelBooking('${key}','${s.id}')" class="shrink-0 px-4 py-2 rounded-full bg-white border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50 transition-colors">
+                        Stornieren / Löschen
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminSlots() {
+            document.getElementById('admin-selected-date').textContent = formatDateDE(selectedDateKey);
+            const slots = (state.schedule[selectedDateKey] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+            const list = document.getElementById('admin-slots-list');
+            if (slots.length === 0) {
+                list.innerHTML = `<p class="text-xs text-ink-muted text-center py-5 bg-nude-50 rounded-2xl">Noch keine Slots für diesen Tag.</p>`;
+                return;
+            }
+            list.innerHTML = slots.map(slot => {
+                if (slot.status === 'booked' && slot.booking) {
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-nude-100/80 border border-rosebrand/30 text-xs space-y-1">
+                            <div class="flex justify-between font-semibold text-ink"><span>${slot.time} Uhr</span><span class="text-rosebrand">Gebucht</span></div>
+                            <p><strong>${esc(slot.booking.name)}</strong> (${esc(slot.booking.phone)})</p>
+                            <p>${esc(slot.booking.service)}</p>
+                            <button onclick="adminCancelBooking('${selectedDateKey}','${slot.id}')" class="mt-2 w-full py-1.5 rounded-full bg-white border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Stornieren & freigeben</button>
+                        </div>`;
+                }
+                const blocked = slot.status === 'blocked';
+                return `
+                    <div class="px-3.5 py-2.5 rounded-2xl border border-nude-200 flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold ${blocked ? 'text-zinc-400 line-through' : 'text-ink'}">${slot.time} Uhr (${blocked ? 'Gesperrt' : 'Frei'})</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="adminToggleBlock('${selectedDateKey}','${slot.id}')" class="px-3 py-1 rounded-full border border-nude-200 hover:bg-nude-100">${blocked ? 'Freigeben' : 'Sperren'}</button>
+                            <button onclick="adminDeleteSlot('${selectedDateKey}','${slot.id}')" class="px-2.5 py-1 rounded-full text-rose-500 hover:bg-rose-50">✕</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderAdminServices() {
+            document.getElementById('admin-services-list').innerHTML = state.services.map(s => `
+                <div class="p-4 rounded-2xl border border-nude-200 bg-nude-50/40 space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" value="${esc(s.name)}" onchange="adminUpdateService('${s.id}','name',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <input type="text" value="${esc(s.price)}" onchange="adminUpdateService('${s.id}','price',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <input type="text" value="${esc(s.duration)}" onchange="adminUpdateService('${s.id}','duration',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" value="${esc(s.description)}" onchange="adminUpdateService('${s.id}','description',this.value)" class="flex-1 px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <button onclick="adminDeleteService('${s.id}')" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50">Löschen</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function adminAddSlot(e) {
+            e.preventDefault();
+            const time = document.getElementById('admin-slot-time').value;
+            if ((state.schedule[selectedDateKey] || []).some(s => s.time === time)) {
+                showToast('Diese Uhrzeit existiert bereits.');
+                return;
+            }
+            await guard(() => setDoc(doc(db, 'slots', `${selectedDateKey}_${time.replace(':', '')}`), { date: selectedDateKey, time, status: 'free' }));
+            showToast(`Slot ${time} Uhr hinzugefügt.`);
+        }
+
+        async function adminToggleBlock(key, id) {
+            const s = (state.schedule[key] || []).find(x => x.id === id);
+            if (!s || s.status === 'booked') return;
+            await guard(() => updateDoc(doc(db, 'slots', id), { status: s.status === 'blocked' ? 'free' : 'blocked' }));
+        }
+
+        async function adminDeleteSlot(key, id) {
+            await guard(() => {
+                const batch = writeBatch(db);
+                batch.delete(doc(db, 'slots', id));
+                batch.delete(doc(db, 'bookings', id));
+                return batch.commit();
+            });
+        }
+
+        async function adminCancelBooking(key, id) {
+            await guard(() => {
+                const batch = writeBatch(db);
+                batch.update(doc(db, 'slots', id), { status: 'free' });
+                batch.delete(doc(db, 'bookings', id));
+                return batch.commit();
+            });
+            showToast('Buchung storniert & Termin wieder freigegeben.');
+        }
+
+        async function adminAddService(e) {
+            e.preventDefault();
+            state.services.push({
+                id: `svc-${Date.now()}`,
+                name: document.getElementById('new-svc-name').value.trim(),
+                price: document.getElementById('new-svc-price').value.trim(),
+                duration: document.getElementById('new-svc-duration').value.trim(),
+                description: document.getElementById('new-svc-desc').value.trim()
+            });
+            e.target.reset();
+            renderAll();
+            await persistState();
+            showToast('Neue Leistung gespeichert.');
+        }
+
+        async function adminUpdateService(id, field, val) {
+            const s = state.services.find(x => x.id === id);
+            if (s) {
+                s[field] = val;
+                renderServices();
+                await persistState();
+                showToast('Leistung aktualisiert.');
+            }
+        }
+
+        async function adminDeleteService(id) {
+            state.services = state.services.filter(x => x.id !== id);
+            renderAll();
+            await persistState();
+            showToast('Leistung entfernt.');
+        }
+
+        function populateSettingsForm() {
+            document.getElementById('set-title').value = state.title || '';
+            document.getElementById('set-subtitle').value = state.subtitle || '';
+            document.getElementById('set-notes').value = state.notes || '';
+            document.getElementById('set-contact-name').value = state.contactName || '';
+            document.getElementById('set-contact-email').value = state.contactEmail || '';
+            document.getElementById('set-contact-phone').value = state.contactPhone || '';
+        }
+
+        async function adminSaveSettings(e) {
+            e.preventDefault();
+            state.title = document.getElementById('set-title').value.trim();
+            state.subtitle = document.getElementById('set-subtitle').value.trim();
+            state.notes = document.getElementById('set-notes').value.trim();
+            state.contactName = document.getElementById('set-contact-name').value.trim();
+            state.contactEmail = document.getElementById('set-contact-email').value.trim();
+            state.contactPhone = document.getElementById('set-contact-phone').value.trim();
+            renderTexts();
+            await persistState();
+            showToast('Texte & Kontaktdaten gespeichert.');
+        }
+
+        async function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                showToast('Logo wird verarbeitet...');
+                state.customLogo = await compressImage(file, 400, 0.85);
+                renderLogos();
+                await persistState();
+                showToast('Dein Logo wurde überall aktualisiert!');
+            } catch (err) {
+                showToast('Fehler beim Laden des Bildes.');
+            }
+        }
+
+        async function resetLogo() {
+            state.customLogo = null;
+            renderLogos();
+            await persistState();
+            showToast('Standard-Logo wiederhergestellt.');
+        }
+
+        async function adminChangePin(e) {
+            e.preventDefault();
+            const pw = document.getElementById('new-admin-pin').value;
+            try {
+                await updatePassword(auth.currentUser, pw);
+                e.target.reset();
+                showToast('Passwort geändert.');
+            } catch {
+                showToast('Bitte neu anmelden und erneut versuchen.');
+            }
+        }
+
+        function renderAll() {
+            renderLogos();
+            renderTexts();
+            renderServices();
+            renderCalendars();
+            renderClientSlots();
+            renderAdminAllBookings();
+            renderAdminSlots();
+            renderAdminServices();
+        }
+
+        // Global verfügbar machen
+        window.changeMonth = changeMonth;
+        window.selectDate = selectDate;
+        window.pickSlot = pickSlot;
+        window.selectServiceAndScroll = selectServiceAndScroll;
+        window.submitInlineBooking = submitInlineBooking;
+        window.resetBookingForm = resetBookingForm;
+        window.copyPhone = copyPhone;
+        window.openLoginModal = openLoginModal;
+        window.closeLoginModal = closeLoginModal;
+        window.submitAdminLogin = submitAdminLogin;
+        window.logoutAdmin = logoutAdmin;
+        window.setAdminTab = setAdminTab;
+        window.adminAddSlot = adminAddSlot;
+        window.adminToggleBlock = adminToggleBlock;
+        window.adminDeleteSlot = adminDeleteSlot;
+        window.adminCancelBooking = adminCancelBooking;
+        window.adminAddService = adminAddService;
+        window.adminUpdateService = adminUpdateService;
+        window.adminDeleteService = adminDeleteService;
+        window.adminSaveSettings = adminSaveSettings;
+        window.handleLogoUpload = handleLogoUpload;
+        window.resetLogo = resetLogo;
+        window.adminChangePin = adminChangePin;
+
+        // Start
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
