@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAN Beauty | Make-up Studio & Online-Terminbuchung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Edle Typografie: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        nude: {
+                            50: '#fffafb',
+                            100: '#fdf2f8',
+                            200: '#fce7f3',
+                            300: '#fbcfe8',
+                        },
+                        rosebrand: {
+                            DEFAULT: '#ec4899',
+                            deep: '#db2777',
+                            soft: '#f472b6',
+                        },
+                        ink: {
+                            DEFAULT: '#18181b',
+                            muted: '#52525b',
+                            subtle: '#71717a',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 50px -15px rgba(236, 72, 153, 0.12)',
+                        'subtle': '0 4px 24px -6px rgba(24, 24, 27, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fffafb;
+            color: #18181b;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-header {
+            background: rgba(255, 250, 251, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .editorial-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #fce7f3;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .editorial-card:hover {
+            border-color: #fbcfe8;
+            box-shadow: 0 20px 45px -15px rgba(236, 72, 153, 0.14);
+            transform: translateY(-2px);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: toastSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* Feine Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #fffafb; }
+        ::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-nude-200 selection:text-rosebrand-deep">
+<style>
+#intro{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:#fdf2f8;animation:introAus 1s ease 3.2s forwards}
+#intro img{width:min(68vw,320px);opacity:0;animation:introLogo 2.2s cubic-bezier(.2,.6,.2,1) .2s forwards}
+#intro p{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#be185d;opacity:0;animation:introText 1.4s ease 1.4s forwards}
+@keyframes introLogo{from{opacity:0;transform:scale(.88) translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes introText{to{opacity:1}}
+@keyframes introAus{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true" onclick="this.remove()"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAH9CAMAAAC9Rz2TAAAAwFBMVEXxHpz+Vs/5ULyyAmb2Gaf4ULx/AAD6AD1/AH+8ADL8UcD/JsnaUa2uDK7+T8H/f3/bClz9UsP3Lq74P7Z/f3+qVar///8AAAD5TLv5ULz+UcH2AJX4Rrj+TsD4Rbj4OLP9AHz4O7T3NbL3Jqz2FqX7Aaf3Ka34Rrj2CqL2Gqf/AAD4SLj/AP/4Sbn2J6v0BZz3NbH3NrH4Sbj4ULv2GKf3SLf+Vbn3J6z3PbT3OLP/AFXWAHb3K635UL34UbzXAJax89R7AAAAQHRSTlMQEKIDXWoCBAID2QcGA1kCBaii4AIDAQD9/v4Q0P6xjwSscVEyDWuSK0oBbwFOMCUxUC1RFBMNFckSAwaKzDEGkNeAAwAAYU9JREFUeNrtnQd7o0i6qO3p3ok7G8659wpRBRRRgLDS2G1Zdo///7+6FShiFaJICk09u7M7HSwEL18OD4v5DHCSxcpY43/OR/U8zLdgiHPaaxr00HwjZgAvcnwANc0w0UzgDOBFDnI0ctx4vhUzgJc4G8qfBue7OQN4ifNsMwC1YNbBM4DTn9hN+cN+yHw3ZgCnd0G4ANQ0C8y3YwZw4gMCLT/RHAucAZz4eMcCgMdwviEzgNMKQEsrnmBWwjOAUx4UaOXjzvdkBnDCE8IKgLMnPAM4pQK2K/xphj0HA2cApzrvmQF4tDNfxJnvywzgRCfi0Nlfo8CezcAZwGmPxw1A+wEAEPF/O27nWzMDOIUBaBqp4xH5i6wmhvA4x2JmAMc/KDMAgxMDMvsF58t8e2YAxz5u5vc+p7/ynMVkovn2zABOxJ8GN9mvbbJf8+cbNAM46tllkb9N4VeduS5mBnCS8woNUdjPt/gvW7MMnAEc8b7ZGWjlxMebyWXgfr5LM4CjnczfNauqNndENvNtmgEc6TianLJD5og8zzdqBnCUs8/4exL87hMPz5gzgTOAY5xNI39FAl/nmzUDODx/8Jyfsc8IfJtv1wzgwEcSgJkJnAGc5OQlqE11f04KqbGa79gM4JAnizQbZtO9e7bn8tQZwDFOFoA5o1z9TFGv55v2YwP49vIynCGWGXfWZ2tXZcAC6T8e32YAb+zQuPDK9XwwQLPQRiHEl1XLaLv+Hxz74MG1THh3NuUPAiBWh3YQbUHPAoFMqrXqvcy0NexJYIzA1rWhZhiY/BnAW/uGeePuMQhBHzmYB2BapXnzimnYR3ES+iyoGanonQG8Nbe11DVuB1t0SrpNEAK2oebZArN3Ug4hEDqF3nfDmgG8sfNcbhvHqtgDqAuCcSbQWkOQVcY0x2xkJ0HvgAi/4vU7M4A3djytdqwQxOrjnDMH2G5vSbp9JBc2/VxbM8ovkBnPAN48gNrRcsFCca1H5gDD1w7UdqhPRb5j1i8dghnA2zqRAEAsVixXzRt55g4IVKozzR0RxfrUU4jxM2YAb/84miZG0FZZLOObRrc6Z5Sl7pS61T3nKL7uGcA7AZBKwdaT1E5Zr5GyJs1jN9Z766fiQNlV31u/548F4P8eyy4lbDvP1OlRWuBlBLbsVgeuFD8MYDgDeFMHFSfo2h9fP8oD/exWpmA+A6GLAtwrqU+0sUti+mjbxzuef3n3ABZHOMOPaFuO6xLFeP6JZhm4jkOHHKN9t3pp5DSJWn6Nvn7c8Qjg+wewiFuw9ZH/7rslKQjPCcEsA9JV+virtimUkvbF+LkAAD/8epwBvNnjlwBk1QgnEFnFEEezEMz82O7P/j1L4jUjHNpF/EyXJq59UIokBfEM4C2dsCg9TD45EoGoKAWhA84bgH1qm7OcXFNSGASZu8KkX4qaH9zxHoi7B7CcCMkFUAxKitj25GEUnkzrU0/IZ6kajvSneJVXIhaahZqFZgBv6XD59b+1dZZx6cFCSYDvnSvgnl3mrtashGM3F38aDMK4aoMejz0c8RnAS52shIU9v7IbikpCx3pokqB9wx/Z/F4xQKWXwSrnaOgqkqOdXivczgDeYBTm+D//cxTIn6LXKSza87n74PTVfFk7ZyAK9JgNXrnLQpgfxzZ+zAzglQGYPvaPr19toSP7UIwT1krnY2e4eZPcDBTkMvYF9RtUc20nhyrlKLLu0Q2+dwC3MB1jH4bUl3RrNVgFf9ioZXoboFE+J24GWr+Vf+PTKTpDtYQxIkLY/pp+gXtby37vAKYhNDsE4CuByTo1hz8cidoc4qFndl5ZDPtmnpsWhYPoMggLID99G+5r+O+dA8iXSQf4+W0JTbaoIqXojJRsPVcb1PPcHgUlrXn/sKRAzEujf3H6OtjhDODN+SBEgtGyBEk1E8i1oMXpSLj+bpUCefnWwhMO6sHATS59JaJtw68ApBEhbwbwZg7PbZFn5rsNTeIoc4cN7orE2SrgFrHfF9N8O1/iz1U69NJ+gLhg/u0ln+JwG5RnRO7KC7lzANMonr3N7MHdOVYJgV8Qxg+5CiHAnWaszzeZZD/SplnenwvRP+jJsCK1NMwGiO5wA8R9A8gfOHtkNC0sr2guqGEX+ABkhmHw6/kP2pOR0OcFZVZYE+APAA/mOfWbApgaoelybHsG8OZMQD/zARpK6sE+8wc+oiiLzhzPP++EguW8nxWBmco9BlFUdL4bqvUtg/Pp2/eXC7lzAO2iE0H+rXm4T149X9g/7Z43uXyPZlIAan1FxQ8402hCxGTwJ5Wz6fsUxTOAN+KDwKIRdx7AYkxEZfVqGu2JzncdIVfQHNXc6EQBLMnPeyqIuWsAY7fEEFHI58abPdtVPtzzzm3C4jWGBc6Lpm0VcePc7Cwild2iT3VXBTF3DSCvZU4t/LgFgIUG4PYCkIs1GJ7vmQRBhb9zqxximAci00j2PRmBdw1gZgKm+TenzdDwV1gisE3XXBZNaVGtnHjlzlDzHLOoACD/QndkBN41gFzd8X5cAqB9VpyVCIHb888aeXnTbtKe1pY7NV8K4xjA/dUj3DWAKUr2VgXABSj6CW2CvgWkWlQNgg+1H/9YADA1au/JCLxnAOOg8pTbAYi2lloLUEFkwgclAO3t59k/X5SA/KPgDOAt+SCZwmoH4AJEOVEfiq3k55Xj1lbD+6UIHM+keDOAN3B4S3D2tJx2m4tQlMeIj95ZI60UWDlbuVps8oXReQFIh6xnNTwcdncG8AYOD0OHqgAWe4nPCqn3klOhBad2njkD0G8JIL8I3x2oQ2UGcAoAq1p0T8Ie5/3Ush98Lg5TDqucK53xI9Um8x35g6/83+6uIOaeAYyqXT77lm5CpEBURQCeg2pbGn1lt0id0HrUt7IANcwZwOs/p6BaTEDnpJ3vLweVCW4PCgIQW41hW4eFmKfnVemuDKB1Z1MC7xjAtHakIMH2rSaMorDClBM3wWoUG9/PDULdVGh1QDsAX7KLC+6sOfiOAUzZOPolAM/HcKvZ2sZqKTeffWmf19nPVXFpb5EagNyucGcAr/7US0cogP55cLWKUJMjBXji+CPyeAWr3EDLB71lP/q8G1IBMFX5zgzgjQBYDCXv22SxssyuHUTBsdnpzAqc7RD4ICtndc6Iy2MQfLQeNfRcBjD1Qqx4BvBGACzkJlp5wVwDwwhDxUPSbuNHEEcnSZIvQfMsaG4vwgiAkCfkvKTN13ipujF3k4y7YwCdGjutvGCOyQfwUcIjMmIlnA1AT+PCoHGS0TuvGvQQAIDHY87m7jZiAP0ZwBsF0GsjcUgNFyCyKZ2qZghd26xv87kmEQV/OjwyPN0vWFyitMv8vA52ywCenFkC3sipzxE4tAAQZBVPSVHiiOy6sDY44WdHPssDpeKRNXQkmTwMkRKAi6DTwqYZwMkPMrsBaJfd04Tryp00XFMYeJTFWaJEIpA5mqjcMqoMoGoc5mUGsPs5PFXO4RmfM34g6AYgr2DYci5QlCrhT4muLkk7V1YVs0k7kMIKv2eXv1YBdFsCGMfg2fM2ewcfyzQ10zTXT4cZQPXzYop3VtmW425CACQPsFaMlQLYvC8L1bP9qbVW9UOycGEJBT5AqOqHcP8k+Dm7Pg+2GvzhiAEM5F/hE/ieGwQ2TLs+yT8M/B98tNUMoPL5JtmcZpBbC6EVeFtRR/imvtzvcF50cL0aFcSaJ5qIwWc+G5Wujiw37In8lWJA0bdaFXARouFLVfAa1pf6H02wd+25jgVhRl71rGcA1c+ToTUcg0N4ErqoRXfxcD6HkEoqWArPRQI/hI8OrMUVXZFmZlgaJcWc6WBwDkDDrGn+2t86YfaiwIQy8tIkzbcZwA7XaGpnDobQxBAC8GvVmy1JQLryw2kRhKk8Xq6En4umoiGxxZBdLzT4JVXM7s/FP5gKy2Njl+9JDGBpTCXC8AWW2che6jvHM4Ad/FlPa3fsIOLaOOHD9IoA0r1xjbWcp0CYouXDcX/OkZS3wXn1sZauMKPH7cJGq5REb0pl3OnPOkaZO72NHLvdDbIAmAHsAGBm2Z8/0IpCgLAdng23KthidOdCI4AcrEqdnp8F35ISp4YwHpwpYS7a0mkLNTcmaBGIob6OI/jpHx74wweYPguel3ypXN8CfwawA4DoAWrtj+1E2zDiWzVK8sUyztRjgUonMT9bmsUw+IyPxoxHJtn4Hz9JJpsmUemPyQE0CgDyXlPN/ojC0MX0tX45tQhdX/7kJuKAaOFpSse28uFnVQAbB6t4kmbME8/rIZQkKOuDk4ypyt6X4JNaEEeJs5HGuBvzuiEsc55XKx5tGyrdFQuckhnALifOCoELle8fXyPs9llnn0HRnHPORKLTyQMwAjLRSMqueOO6IS2Md7K2NwAAn/0byRR+YyTQq1xytahf4JBpmml92EdYncK1XVxhL92tpOJA1cw+BiE4oU8/jFyr0QQvSjP3jM2fTukVCEm+ZQbrvcg6Wymd17QGUfQhrSkELbIabgXAsNnfICGpyPO3XlATj9dZRH0rAMa15p8A+Mym+gRbN7COUnUcVoLTzpdzPojITEyZgnau3Btst+xqs0GoIjGXRGdD0YlTjv8Um+arx7QCNwQkDIDySkalKTczgOf902K7ZK5RfOINih/NsaCDiSJtsvlDKPUK6kZAozHp1Aww1PB58jYmUnJo2PnfDT8kRm/geiBLCCWopjHglbYx3U41TFgVKpUNv4DGwwROoZ1bdJTiBjc4auhFr4023TebDOXrEJuLPO8Cmn+Ok0nIbXCsmXwYvmgL3gWvq1GQ19fayn47AGbun/2VWWH12conbPEL3JIsZsu6ghp6ap2Gnkc/aCHSBEq4qfkIne3ypY5y9kKEH7BC39FKtW7pvJos8eZ9/Xq8bgF4S/WA21So2F+3IF1wtRYErQG1v8vyx0qrPhnE0mEbacZM3Fp+KrcLn61kLvEKI6GZl5ytLqUcpy9QcblxKvywJybYDXFgd8fysYvWcmTNDOD5886Tax7w+YZnUXHHn0QOmmUEIZVACfja2ArJMi6ytsqyFXpWopR3oINGnS93pyNWmuMnC+RZxe9kYH8oEteipfztY/w2BtqVLzi8pYpoXpvskOeRpufE5UXEMa6EIUzXBz5buSsVXmmwT6JcSw3rwfmQblEJy5hPpWrQaHccA88HYcUJs90tQMILfSP8GXBD1AGX2gGYAex/UovJOAIUZ1OBJAVu2A8MA7sgMgzNDKLAbpzkvGlUVyifW9lqOFDRb5YNAkyRD34R//avNOp3/J/gq1UanQ4tLPwk0aQ30+C7H5KsJOh6R8ncEoBZCtZFSe4ySEssfQCiktbK5hFEoCHoK5VHJ++oFtMoeMKyQYDpH7ElVulnVJk7k9oTW/lOpkPOHwYwbUu4XgF4W01JKGtlZPd/fyYckvwBPFGuTmaROY3m3XsuAaN217s5q4JRvdKw5FEFglyHswXy7YkPBf7wFbfsvJsBbAlg1rOLisQ0BOSwJhYgaEseyMpoEm8ZDU2BY6FIFZTXcKGe/kwxgKCed4NB40S3En8JCK7dArwxAJPUs8xTFY7RuAOYPUYvqCIo0cFMHMl8FE6DwpIE9HFOB7uSnk/6t6uhR0MLmmXZG3uF0qiOz12QaAZwKBGYTbdI/YQvqxYEViMYsqlop0YAc59CIaabVe7Lmi/TksB9KwFobs6IXnY39mWRnfXYzwD2B3BbaRtn0TYDnh34EtmVxEQi8whkAg4cecPlLwpXvD+zwibNBu+FTpQlSykummxYJ7tZkK/fXswADnT4S21mANEy+7Mb/2ppBFda8GKIXVI++kpxS1E2wE1iWaZ7NkWdUiX+jBbDVN0y6Zm62KIZwKEO7+YurOalK34Nq4U6LOnhoN4f9pzWpjQrU8WkalaWIgYXSAEs8mdolne2n43tOrZB9Qdc90T9W5sNw2Nrhbvqth0ZWtbDdVc2bAgDZji4qo2NWQrZkQMo+D3fLKVxzkPkswRIFnL+kr2r/gzg4Dq4mM1Ik3Kbdn87F4LWqzhs5zZ4q4a6OIndpgL+dxYqrgG4K2Q+oNMCoTSimF88H91wzUHAGwQwWyLj5g/l2Wy1eJc6up5daJJ4FToMboMY61LVlE2GFsF7YpLVqqnTwovitSHIrY67vA0NfHvj2fh9LZpULD7ttKo4KiQXeMD2PIDZX3K7SJNsdrQogcJKG02x50KQb+fD0vey6CB94XkbF80ADgqgW8mG5Fqu3cxG4JlGZtvv2wHodfKAq/pbWPnsMACLlQWowF8L5yOXsrDUPWekvXDxDOCQJ9kKKoxYNLAlHqjoXxYJXBkSADOHoONY0owogZBO+/AKYiofhWPAtiE8t+Ygbeve2gzgsDo4rNlobZdnIDc3sVZxFcC9NJbn/NzxmrdQmkSpjXwumH8txR8PIJVmv0Xa9afhbhTAqK6D1ZRw6Skbq+wWpKq59kN4UYvdOZ6RcCVsPkjU86ZiB7QLPXN7zzJY43ldAx+vXAPfIIA/c4+09HyUlDCBys6LS9Ppj4Kh0kyY2IZSEZbwrbFl3eFueezRulDyrGhjlv78rWjgWxxSLvKDiZYzlLr/gZNbWmwXZVq9WZvUwqWX9dnjor3qRoeyeIUhA3CtssYw+yr0wkuooUi7/kqsmwXQFcXkmJZTcFPjPVfDhvm2QAiBo3BUEBeA/craczsyFpFJGq2SOOPPgHsFcNz63cjcHg/NAA7uB2edNqiu5VSW+G1g9rw3yAeREMCMnJ6jVfhaw2ooe8OnGPngl5y/jYK7A8x6ijCV5oZ99XuFb3FPSGpQVdNiLEeikqrI4jEk3hHyoQOe4KcOsKOca/JKXo0PPQpB4WqUwj2OQPTzd/TqTcDbBNAR9npRtWNYqAuBmIBs32/p6fN1cDDqfdWWMJvn8nGTgV2xSVueZ8F7lxXPBmgGcPiTWdhuuTlne1TP1uZW/1E4xmwz3GgVoffOG6HyxjdF/uj4LNn0aXj9i9VvclVX3qFeDocFHepV1rW2syKAaMAnmYnbkoitDv0yoNo2I1rPVXWQOOs2mAEcxwgUb5r07Q6srJsA3DcX1CuGYmDddk2sKn9K8i91dyuXl/CSIQvNAE4XiEmL0A3nvR+BgcB1HeQ2vQtE4KdV4e9VLboTigTgZyC2UWYABzpxeBQvOABMBMZxHwKzYv0k91zfB7lugQgsNx4p+r+LhHkb1YLVzN+5gad7m+tagSTR9M6swHfF/GeZwNxzzATgQNE0VI8pglKrlCJ/XAB6YtBvIAhzswCmOqa65SqmZSfqbWBr0eCO+OSqp8WaAawHFctDBxWD3Qkjumrp/RppN1GLesMAxrJVp4zM4F21E7vYgcZdmzirIPCGqijJVj653ErYFPlzVIH2mQV4EuiB656JdesAZlZONdCapEa56quPTEOrznFB7uDjlbn3lA0ryOq0xH1657waV3h5mYHizwCOBqAjXNbLyVRPADzkZaDH6M/ScxxOABaEaoTioi3RKdmXsJ8WvUtMwADMAI51eDKktirB91gAVnkaipcTSB9cnLVTDhlM48BhR5gBWNi6sFO+Ca5w8kt2b8JkBnC0w9eseUlNxhiVaumWZ5+rQlJFHGcBkmjA+d5ZVym2EhJ8wmOPRUbsCt2qEuAztW7BB75dAHlBQq3lAbldb75TmN6WoM8oG6kRj3Dd+AoRirP2AnUHhE9LrLv8wL4hDXyzAPqu5DVHLLLmqRvgWaICuyEgHwoevQ953V/cnPLPwvw1670jy07t/cgiBMkM4Jg6WBKI4ZGYDh6gn7nCH9mKwaFnSyWZG/IRhd6H1r3hOKFtHzD0hSqgcw/zDKBiIKY2egexSMy2w8/Mg3L5iitn4OeYNdYfPz6yvUddim2oDhDU/nA/x5kBHBdA6b771A3pcP9/zs3ALEExdFMFyvrOj/lGX7fTG2gI5xyGafQo8mcARz3pcNv6+G/Q2Q3JMxWFtMjAfbUxcrVWmzTPnBOxQYy6gZCugDVuIg1y0wDyaQO1iAtKE8JdyKltJR5+vC0K4RCbfEHQrIFvIwhzywA26GCr+0yKingaI5gLyruE282VEzgzhrDcwE9tY/d9BnDkQEwkKztnqYCPTgC+W6OvGfe9MuNRl6rRNAtS07O8ZxWG8QzgyIff6lqqNt6aRudHUC7Qi8YoaPKt85uEz4tRMg6m7un6N6aBbxlAHoipm2lMyXUz32K3qB1HGe1TdEOwE9VFybMgoOD9yMqEZgDHB5AnQ2o2FM24Gh2FQLFIfpxYWskN6faasBye4Btu05qKKJkBHP14UnMHsCQB6vNjRxyul6/RNDrW7LF4UV3M8TRIpzj8DKDyc6zNKy95yB3VUL6U0B7pMWbZEOyBdHpJ0i1wni8T3zdjAt42gCkpH7XncKJSrGM2NF9MPdZjzMYrdf0ENoVEMDAzS4N8zgCOf/LKy1goHKHXTb9lNSqjNfVseTou6HaFrGyiLuGBe1tpkBsHMGspq+tgP+jxeLO22tEeY17s2k0DR5I0NV9na/ozgFMGYuqKDPXRweIRrINeeNY4mXS+QEG9VcJ9YAfMAE4ZiBGIKvqMYLdSlglKirmW7zY+LZRo4PdsZEkyAzitDgZD+sHZTz2N9+r0mSGOzmlge7uYAZxGBJqy58iCvd2UqKzrfQTjodMFAkdcCJPczGj8+wEw4E0csUQHd7HG3b5rQVoIMbd7KXQqPt1PiW8yUgZ7BlBwsoBa/ZazR9xFB/MRQh9jypFs6af6X6VzSQxBoRhfTnNLGvjGAWywpWISa+uU6udTUYMvI1542tdsOB2+syt2dFHqAxu3pIFvHsBAWjjKfqtDrp8XZDmjXngqrcxfutmP0JPlgW9jKNa9AHiS+8Gs7rODNPC7a0cFMWt13f5AZwIKgoAxb2i5pSDMzQMoHRfNf8tUr6nfTDHcjC9SqK3uOv9+SIxbXuR1Kw3B9wFg4mc62BfbSuoVVfvxneDc1VZfQUxMC0P0dbPdIH48AzjYicFLft5qC6xAGEhrR5lIsDoCOLYg8ToCiDWw0ZiG04Kw9ptvj/lN/PY6A3jmFiMAvL3jOJZpmrA8QxniX7LwbzkbD6BfEAgjXrliAnFiQL2vLR09aI9ryofQ6ASgLLz0mdUYfkRbcIrfgb/Z0JsIYeUmmuQu4t/aexsA0AxggRgEPNdxMHYYgPRUGsXzX4UExQ87X3CE2lpLZ066OD04jfpd/TQOs1a9R44wCBjnVdbHjyBovIl6euhNdBw3vCSG1wJgjKWeG9g2o0xrc8p/DPuT1YfCwtSm6rDKNL0XjPyypXEYRQBRaArtikqvZ9ubyCi0nQBLTfTDAoh1buhaNl1T3+MIWsScLm7INAC+dwOQFXLVgk4xsHrcOUqhFXiXkIQXB5AYfI4N+7EnyYZ8Rl1CgSmA7shvXScAKWiGXdPAqDZTRPUYOtbHFlbH6EcCMMH0BSrvbiOm9coDtjxOsTtuGgAXKYBq+RaqaQW5Nj9oY7KcU8tYIcOpGbwggAl2ObIluRITDztwtm1Z1PHF/2OnLp34TsrmBKi5IS+wY4Cum7OtJgFTo+IPobUrZi69jflh8k7XZTRCKwLodO8AJkT4WVAm5TB3lhW4m9AHAGRjdsi/+CF2VjCKsCYPDVirPOAz81Uis4/aNACm/UOmkr1Cho4YZu17vrvit5e+u3t343neM7l5ADzj/7txXfI2UxapF1K7/2aAPeMkuV8AE/QOIkvCno3Jw+C9N/vMmEOLOM1FCOuRGFZd75w6AOhdI4COWNIDu3wTidpwvRD44GfZj/oPvYWBRaI1ml7zSqDlgXd0rwBi5evaVXsO/6tt0tvW0gbBFG6jwIb1JVsVp1GtPumxa5JW8WzUAYxZBXjN3T9FxRtpWhF+f9vdQywICIbkJuo1MegCFN8hgMnifRuYNXcCQhKLAooJWKxXvK+5KK2t9GDDKpUKlDiAY3c2euoA0hH7gp7LwmBXm95FNW4QtmsiKgqNihh0/NO9AZgs4tCpBV2w7+Xh+9YxhB0GR2kkRtbBeB5AcH0SkGU76ho4C0Ifie3WMRq29YKqTU4QBPFdAYgWvgNrXlew7RcC9aOjzHBLMwRurArgFdqAbHJcvdc0C0Lbkd/jNhLDOqowqGsmRjC5FwDRCdTww0qjf+ApK0WqiUC2l0OlsmAqAAPlMAwTgJZUAMLeg/ETfxt9VBGE+zERnBTA086sOb7Hj8jvb25lQqCGTbo8t31Y+fFa44BxJHb1MwtwiEZ6P/xq1xTxaofuAsBvT4JMBgWw/wsWyrbUMzdExQqcNhPSHkAqAOvLMRfcBR5kPTCqA0gRfLkHAA/CwPvxIwT9CeS9lDVu0rX2Chp1GgC/KAPopgIwFilm0azsTr5I9HEUJQcO9wDgCxRnfyCpw4h73j6+6K0m6hKWp2+/DGYaAJXLsZgArBeXuT223VQsJLCNLFNYLXMfEnDxtpJUE0Div6F+pi5/EA6qGtaKInCiekBbDcDMAqzcJJA2A/cMGyUIbV0L1pMi1FN/uhMv+Odf9qas9gC64NRTpEiWqC8URSCfMz9uACwFp7WgZd68CRZlAH2nx7q5jL4kBp5jihLDBG3HP92HE4JvF4nDGJJCK9vp187lSVbvJqkj3FYE7vtMTmt9torONo9nJqKXq28L1S+kLkRSHWOT3e53IgGpmevZ0lo/2GuwIrJkwoA9pbbPyJ1kzrenNp2IZXRqbexZJ0gvi3WzgtJn4oBxi2IuUIwA3PLLBgtuVy8EuTlUe0ypI+yqoDF2Wyaf5gyUBGDVMExfFt3sc9scqHMJcDxWDaOxK2IuUQ3zvjHLcZivQa4B7B77KTM/pGpN+iqxQG+KyQhxmggxUXsBqNe+QFaI7/YQBybvC7GCqBQE1DVn/FnTl6kHLC2MPAbbbV4bjW3BTVdTkJfF1dlREYF8NsyouTjEhxMhhVfLFf8QbK/+0vEyfsP46an54wHgb4tFmmY0wZCPC1VEA7fgi3wAH/goq1A1usf0uQisiQo28apdjd8kw4my6Vit/vQzDQ3V/PisDrrru+JZKX62GyJEattgLv6mWTd3sZ6Qoi/ixj5tUHKtVBHDjnr4nYsEJxY+q1aeLZ/764y5cddPvYdWPUms1qLmr2S0ON1UBtZDDD9SekpjgQ8mFws6nGjI2+WakopqeJ8aRgTBVIZ1qwV4gBKZAGy9rc+ZNkyO6waHKnOoaTO6UcUMWHrKSre1oFwEmAEvA34xs0CgNdWmkQt2xaGCGn7KdXM6sqKjBtjLlPCm/QINPiN6xEm3J1dhnj0LwVTth3zp66bH+69DJ9szlfGHf3GyfesX7Qv2cm/4qaBvUilmdrmxWTCwxm97P0QxRNfj8bebTyn2QPh0I835uYP4Y4EIXbPy8tZHzp9hbqZj4LKN6YWBEk8F3WDxIGgHM8SXKmHywFoFzORTV4f74mkmuE1+0KMXXs3vAJNLK78T/3rV1s7176Qzpi88mgOtBQQSH7n7rfCyeW0iQdKmQ843xzYCs0Zyty2rsCKUTk4PBexx8VcwADh/urafdDjHxWfDCAlchLyyYNPl7RbXJyFmtJ9/5umcC8MeLRT97rYOdr+LFXDWiBl0uEE084H93ILs/GbybMh+2ud/+elY+ywxVyQwFYJGh1n1fmYcVf0Q2HKVabbwZSxXkO/UaiFjxXJ7k2bPdPWE4XOqu+1iASvnT4ebxY8G4GIHRQQiLgQt5Q7xjUw7uS0rN/m027FCsXH2AWcvxWN/clM1ADkvyo7SJv2rpXjAy8X4u4r5gM9Z+HMv9BSVCXR4JVtFgqVx6rPORbZyaCQA/XQn+3kdn96aigLOmgDV9eWeq99fFiL5t1v8iAAunjMZuP53SWLRXzeUb0uWIzUfhEp4e0bw5JvcxgmHccDPauAvzGyt/rmsEd1RfzXpJ5slwXk5/XstAC5euQw0VuU7bTFDUJVAnqQyLLESPvfgx9XBKNsrjc7yIsp0ePx9VXXT0Sotcin9vTz+slv8qAAWtPDq3yKXVlXV7CUyIrX+zz35bP3NdoxqzGzP9rmfvhd+ecQFlmoRIFjpgizvt4y/w+LHBTAnsCID4zRfpzpMfi1xRHyhUVV7VNzIGiUW3XZbtcf0ZVC1L7RuAuuNkVZWvwX+nhY/MoAFGbiuum2dCOTRwKpds2nz8Lib2qvSWKoIvXZ0s3hJzRNytG7AvECRPZnxZ1yGvyvaE3KAEtcuVZvr/6j9vNQRMeCrUK8d2gTqRtn9nLXvNa/QASvmgXkS0a5olewIf3rV+Mjl33rxowNY8IUrL+NvjkrxcFWkVgn8whybZtcaeeNt/uMeUrOH46+Em5SeOjrAKX8VanP/w1nMAC52miyCzKTW6rWTa22YLwIz0IBNzf7Z7tPh66KzVKHXmGdxhAWr/BbpK7UkDZ3KUw/zrXSh4f2jApj7rlW1uXiCdC6FIoGpSNUrBL7C8wTyUODwItDLCi2Ss7eiCsaOZ+DMB/UbW799q8zx82cAzxC4YQS+KYpUTuCbQI40ehiITy4YWgRmDrZ3OnvlVTAOnD+odh+exE73Oiu/v+CG4SvblpndE7Oag3ils3mgmgw8pAQaKyDSZA1ZYT5Uq/fQlerZ8BB5kwCkr1vtDeFJcx2+dOCv1jiyz/h7W8wAVgk0VkjkFRrwoEggL/J9Fd38lRSuJMkqW4Mh9RPrTSHu9SJpsB10AWeZ/lXkby32cjNzEu4WM4DZ+ZXbJXW/jM7hMRTj9U/czKmUNOzPGT9JnEUShyzN56al6U/EX+rzPNVjDpdMwI0H4NPqbdErdPaaRQbqgS6nQ8VkpoUrEel1SqCs1CbJ5lcNWRnN66g0Ty4AN0L+9lo3/kyh+1u4zf0C0Gjx9N+nawLQxA4a6KWz3rJw4E7ipHQksPL31ulcvTcpga58A1PH88U5P03yIPLRswp8Rf4eTLGSPa30rgVdZa30y5Omr64KQMNY+6DXRCUePRF5HE8dovY5geU0QEqg3LPOFmCZQ9Xmh0zv6Q1V2Qcq6fSypeGvOH+/K1kgLPwsMPIynvslQBDA4vraAMTP6xn1koGHLH4HBAQSV2T1axcCq+3WXAZKjSBPG7ZPLEvwOWeuVYcltebxPLmiw+pqulhmulk8+60ff1usya8PQMP04l4zDbOUiBWLI2R1H7kdgZWO19QOlBJ4ylZgDRIMBOeHqe1T/orMoD3Uu+hfFkgSxdszf2bVy7ZITltzqV0hgPUMuurZN2Q8GU1qSREuU/GVlZoO10L/pKD6zCE94ZCD5DZ/7zJnINA68fdsMdjrXpbfMZ9Sez896slcIYD4gfVsLt031HxQAhW79/PGp3I5MJM48t47TxsuI8cVsLQbnU/LKGYOeZe+Mn9pLFsQZ+LDl/SeC0GBm1q01whgyyks8rPmjsNOQqBiA8NbPgXELi5b28OUQPHlfuFK2HD6esJI1iqVR0aMWmyyMMZOLROevlmrL/XrSB1go2cAOpPMVwqgZvZanIJW3BV+lslAtQjWu5WPfS+GVTbpE5ZI1CwY2LthOw/qiPUZb/UtTiUNrXxtgtIbnUYN1/VH8GvGX68OpC9YMi+1qwbQgL3q2Xk9nLArMyVwryiBsmuzwprg0SWbhngHkNFzeRznS7K+neuz4ndCLqxNsFPiT/R3HKPPTK3C5eIfsbxqAMlz3v7c4zs2mcpv7DfVpojlw9ENWKh0frC0pqmYe22IqoTc8Bf9lPe0C79kV4Bc/KnZGzxquFc0rtt7H1t6aUuNzjS/PgCP9kc66hT26Wvkm70MIYGM9JXSz89dkZLRFzupKyIM96EsO91jGRYwmwQPHxRe9KxAYXadmsfFavl1oYWSBbj6BKDJzl0SfjEjulju+gC0IwD26bO2ve5PjSflhPW6r2aHUXbPhRncZkHg8auFXt1oX/yRYWt13eX0pTHzlTq6evEF2FqZuNbVyN9BrR7Krhi8fZhJ55qT7mIAyKVfH4CBj2JyV4100VPnH7aTjRmicmudWpoqvk7BEMQCL7f6+NUKGzXy7LT1paNHxUvfBYIH8WhG4ZuAgvWnQyVt6aWlDJuF1HCplYgrBTMthh9585OElNdeHYAwYoICvylGVdQonmzBsDBO5zBXRC3gUxiObhQsBOTAGpUCAjttjYw5f7qZiKKDulbu1yXLpPKtbaZKDDzeQ3mCO+fvWw/tqy+1JX4p2J0jw+OuD8Cw/B7jh9q5nKS5CSyd7GYp1QoAq7CoqbAWh5MpWtaUiWLVpgB6uBGpm48174Nbf/lrhEIrj5rraq8Xn3svNI1fMv5eOz4NRLUvxi+fWOZcowr2SuYq012bUQjcpaVLaqnaTf6ADWKw1oUgkhrvujKBKJd//6z5qzXx9yUbkc3+ipKBwbYs6JowxfuWTfToWoBAt4osl9Dyiv7bFQLoVjwmTV1RCghcifRGOj1A8ac/O7Cwji+Xzw+Z3bqVXoZqW8q7nD/s/Orly0cg3VzEvQ+VZNmJZU0kNmPOX0f5l0YqYen1fLevsRqmtGkXhWkbmOX1I9BYPYqVjtHhp3sFPUz2BKW7it+58V+PCRYIVCnJy0qga+FM5FXEX4xvlVlcGK0m/nhqTGwzcvtP9f3J1YapLfEH2B6ofr3rApAE2itLTkBqXcHgvSeBoouN+RBBtSEaPPTGpWAE3unT9rmbbLPtQSICFbooNqZE/n1uA77qnLKe+MALijt7dVXnymoqXdz05A8R43Kpcd+jDOD6mgBcG4K5izyqYD6PQGA2RNDZKiWffae0JNd2twjFxX3GBEoJgft2AUEeYak6nr+CbRZnIV53kpCIWhk/e6OSRULM+9Ulg+eyPGDHEWzPRPwtBd6eRyLSu2sCcG+INkPHodWnAGMtaW3LUGLKx3bVQo5ecXu7oZlBCADywTZzAzCUIInrQSFN24M/z4dE+DYOYsD+kf8yAmH+CZGPfPyRbmWLt1oKCaVFC7okLJ/Pge/GH6vsFy3P3GjaEvrXBOBGsnwA0LHIRscerJXWSODCTX0RS227FiqagtTAjrYAYD7sfIc7hjJD8AnmtSnbs4OmC6tPcxceISrrdP55IUknBLBo+pVTIu3cg/SviVFweNVAR/7W+G/iHx4KFIzbcVPOeAA+Q0n5MKLJpa4EZv3qEhnKw7mqyed3zyo+e0JctP0affC9zfQXQNrml6RpLq1NeB1EuZHpxEkqE0FYkHXHjyD6GpFfKONnblRSfoB9haUuyQnlDU0dE8Br2lgi/Lo0EdKvYWZoAGnWXRh3RlgIGp37UPO7KCbwZy4FVLcsA6e0vl0ncin4+PgfO/8FppuJo5AvCDwjpk5F2WoBlNAbUBB++GNs++Pjw4Ra5dQM/eZDtO+y4XJyN7yr/KMbzjZA8t5jANE1AYgIgOJLSgDr7uopA2Xl8yBL6YdIEcGqCNLg0bbtY/4L0MLWIDYP/bBoq8kLHkHRwTkSEYqoZi+oWvwJR1hWvfST1PKWaWEK9k834i+9680frV2QXBQpMusXhRkcQNJIJm2giB8GIFBaBYh4ARN0fCV/OA6DKgn0x0BYsg+D7XYbWbBkqwn3OJSiyRi1IAzDyLFFn1HFz3lQeXmI8cdKD2Qhm03eUNeNvye9gT/WZrW/KgCJWWrIG7kJgV1ri9e5TnuWyjKWizIdoPAgYxIth5p2Fg/L+qh6q05V3CJQNiuJrLOs8/RRibr9bZEo4Jf6vvIofKGhs1v8b0f8D6mtQbYeL3s2DA4OIO0ji2S3Md4SArvNA3t80s4WCHsrjqDro/bPMolpJMQ4g6Do94mf/JlbGSCyBKidhw+/VS5AcWvJjfxUzJKvihqix730L5lgpNtSL5f6ID3H1w0OIHGDG8YfA9JjoZvd+pUKBO5juVZiCNrYdWgdIIgThLBEga1QqSIYRKGPvzAxEQNL63CIcPUAQm27+RPEpd9yKdW+hWXMutmNP5/kOaAnf5gkE2y9XxeAZLhyww4qxCaE7hedJidkEdWGRJWfGkYGcR2AyqCkE9gGhEF1CO2PwI2iwIKd6KPvSmt5TbImjklDe8uGUrS0a7zLcG3+qFgDSQAK7zp+Rd6S3OgmGt6NrwtAFNFtbPK3amsb4mbL1jH59KGHsm9Okmw6LzPAYlCB9Xc/dC1q53XAkLeJKcBH6Yv89sOcsDvt8a+Hjb/NF6mByIX5sj4btR3oqQIuWtMJWjyuvxU+o3HO0mUApJFAWN60W7y9iR/RPu+42/CYXd52B+Vlrtv8GWEFuVWaFxe/A28fELdBM7pA2FrukWi27XgAtOYDCz9sqkIm/XRttZFqv23Wtbvs2n+UxA5VwH7x2S3eCjXhwNL7hqFHAdApd1En66dFUb8gOvUMdm1b91e5GrakYJ0yBImsDEgUTy2aRB61Q1SqbowBHzQtx/U8lavC9IUkCkTCzvgfkJYxJlJDOPusrlGSmCjY8kAIhN6guahoYHRtAPoedgPMwh6+tbaLC2owoUtgjM7x83xYVEM+LMacOzwaR5IZTrT1FXOWCfK3Lrbr8NdZDgqfbbmeryD4yE2lSbyUvtRpiWVKJCw2FHceX0pGieglWwoBAPXcnQFR9Q9cB4BsF18hIfaowV1RBNIlMEaPK887Zg1pPizBniIgaVY+10AzrcgDvmpjJZaEXpAnRXofk9YfqF0FAtuIZlH4+2Q6xLJNpHGAZWaSmt3nD9EcXimcgcBKhw9JycvuPTJnBABJpxT2g/MXfF1x5d8jOiKlexFFsa9InrvCEqxYZWeksgcoamOsjsOvH0MgCLGzHIJ3xQ/fYrfI1PKIHrQigKSpnrgQBtf7TIhCLMiclPkrhC98WgvoXSGACR3oE2WeHf533QSgGI0mMrKP9fq5L8w4aOi5Y1a7VugFJhA6WBQChQ5f5Ecf9hH2xe94JA6vr8Ae8LAdikWfoef6O2h060nbZP6Jfca/AGtZFoCIlDeaIBO85A/o/UfHjgHgbw7NB3MsULzHRmHREyWxQGwm9kq4FKYgNZYfxJ/AC6hLy/94SiHG8LmVMnwHYTAAgHRkydfQbyEySI0gYc8k7OkF65GUhjW8OSQJvRxC/C1omndZlG8IkIlHGy4AY2zq44/aoCsEMF2HFnE1ESfI1LFORqVYIf4DvSKYz8W2Ihg06lWELXji0RpGVSeaVuBibzT0AXpHKDUb0OmEYgwu8HY713MxfRAOYwFCaAeB65Eq1Pfat49jbLb6nusGgWWWM3jknSF+VNP7EvPsCDP/oNsvQ+FWPAzi8+rWgl917NNSQJRcI4BJHNBA8XsWBiSduE4h2rq1+9uvp31RCNpBcy7Bx4Y8DasY1UBwWvhi25aN/0sO/V8TDkVdPVKNf7RJPgjDiM9ms987AT6kZiH9UL0atMG263vcqK+jXPoR8ddzvROJ8ZU0MOEvd2kSEFEBuLhKANOy1KBAHMmhRT8XvYgBpt4+lHorzSD0m8uwSCiDpcuMWnAPq7rKMbQxD/2I+q/Vo9VtHCfi8BelH/bMfu79BLEGLjQaUp/YLeaz9EEE4FirumjlcMH1/WIZxZGctLIY9t6+EW8qCJKM/rmQBrbsLdukorAVZLo+ggxs8Zk0chS44bmlK6TJiVTG5OIPOs+9HyA2AbEGzj45XpXG0yW0iBc+L64WQFr3ZxbUgG8axSosb4ihtws2raSAIO1jO698CIV7hxr5mt54SOTOJDrZto/93BDsBGM3+Eh1bOUTUhFs5L9CEiWOiy3TU4uvEpWKeEiGboAHuCk3e6zLozVPNAQzyO6KsZYVbqqTJTeltVhbEkbZD/FBpcADKYFpIQbTt/od+Jv9Gh+zdlbOmp69522jr8HHxwCxaFLn//HxNYpchxxmZsJC/TWk3K33m43fbPCVxLmplfCzezof6XFKRXX7SuEpKbRuXLd8eQDZYsFiIN4h//5SNAJXA/nchWlSFEGbNFcOZc36YfQ1a5LrezCBXyPsBKd0nU6nxcvjCznfsBuuGBUAYFsWfiTzsR/oixMfJCsr3lX0FVnnudQ2i6sGkE62LW00Wun5ZCbixA8FYGHKSmYNOsMwSPooo2oZfs9sCKnOAXHv7wy2tI2gYFIu9X5j4Utf3NLzIAyty1+V+eu7ZW58ANOttwU7gox15kTG0YAALhbve7PS2EYiFz0fdIJI+YkJteWwPgi0yevRJwZFY0pmuXx7qQtna3bl29QzFftMBxDFBfuezAgciL8xF1Y/0jhdIUtB1mBy6jyikNFwH0YKD/R6g6/ng1NHCRN6NGTTxgc+556UCV6y6pwQdILwRIJJ5LXQl6VPgAPiR/stuQ9C+ctnuqHNkPJv3I3pdLKtUegUp4tYV4u0JMuAz0N+Wg1BEu3DGo8EMnw1+QJIGVYhB3uGLqtRSUPbrtCSMohfD8XSBDrGg8rk8s8j/ZxbtIiTIQFMU3kP1HL6zO8ymxPj3wKAixe6O7PgTZGlgYbzxUe0LFp7HfLDYtqpo+mC+jvHdVvJGypdGHtC0SfOjQRhGNnNVl9Qv7A0wxHQS/ulhTGKHV56ZRX4mOcbtu9oanV2tKgY/0hSAZMviWXzlpbL1cviJgDEr09lTDmdqeuQKQG9l/XUTLYk+YW26xii8ndoW5bjRhuSVEDlNMEJ0eR/5DqWBaGsixLaH2Jn2MV/G0RNCvpruN2SRo5l1Zhc8qAfv7Rq9AWRiQqe57KiGBJAXNa/G2m9QsmwD25PjSfg0/l/WU8x8MzlckD7b3wA06UpZOwyRTBmHr0dsPlTm8E/j0w6s4S600h/DZoERXr27H8s2+QZWLHOJQ85iMJIWBToxDERvk3tmHboA8DqIZaCD1jyeDS9NCu7NMsheWk2PEaQuNOoLLSdDaYvHvo+7ulEh8il/KWPiYyX0ofmb2wAs4mjMAjZeB82sBcOtwa6Hl6mj1qWZhMkeQ1dnm7Dv4N1KBFOW5Ge1Vcn5jA3iUDd3oKYlGiHpMxFr4uxDMRlVUgul/I/TApk3AEiOqLjsvIxOhbVQf4iH1+ta0+LWwIw7+UlpZREEBQeoxuPJHeJHLQ7dZnX6LPYaCxUHPdXmGKfaSfTqNT+HQvOLw/QnVirE9RkELYL5ejUxScNdclID83SM/cdRsD32cQHMiTa3C1uDMB8CxF0wm3JXg/80T70C2nftljitSt8rIGDmWUoNAV/Jp+4UhjclnbiRYVxM3qhgfwEwpCZdF2ujEo+UtSt1muq+gY7efjoiJ31MDAhtf76roG+CICLU9rHRmYVfBQNqREBJOdnRCpf0ooDpUop5qB6ecF0cc6AJpxW7pUclCWWG2Rw7rKQpSh44WROKg0lC8uy5AVcvDQQnMZ9YkWTFntfNim2IeivhrfapwBwsXgtTeDO5/GEo38ywiaht7dMM32GhmEILoT8qsFRME2s3coVDcAR+L8l/uL/OKWfuyQV4MVCiVqiAl+Z7+0dk3lAvDhmKSgb5BUyhD0PvKPRb5pfMTeWBD8Nrja/LJKbBBBfdegIELS/okn4X/yGFfJm4xCdDEWVzrwUhVSi4Edcabs4hZZwcFZp4k/sVX4s6fqLN1mLJElWiGY2YVsB4EszIRRdG/0lyyLXhS3ReJq7tfCLdhJ2jIjwI8WWcZLcqASMkxiFZERjRfx8BYupTxzHD4+H0nl8Aacv8sloxdWVxVOuJktOZRGosyGJoFQobzfND44X6At6PjwWLwzFk1FXjD4GRTecGsMuAOMIi4fpvtcJsA7XAoR2OD2BqsB6kizHuirlqyKQ2evvTnn+vYeu/RsvskHEzN02HW87ntE5DIDo7fV183r41xM+/zq8bjab11dR/yHt8S+2Blngup9H7LtQb8MfOU4lRxyxRK9n59G95Q0gCFIXhBTumCSVXq3vjcHb24Y87r/wedq9bnZPmw0m4D2eGsCfAbHwHcc0C7Y8Zwsbzabj7L3QRyU1QluDsqRWAOKrhY+MP5FlOETZAFD2lJc8heA7hZAg9ocD7/OK+SMTHOnlwo+gVFUZ++A5dMnjhkUPqTB2xCQ5nF34/H6aAEDCnpv2r4ocSy1jkQTsaWNXhppPyoxTMe9cqTxI6JI7WK6pz76bOBtVUcL5JOFSxSytXTlN9C2SX1W/NkiDRzYdYhPnuosEA1PqlvTkTgr9x5IDSR44nRk7GoDI9yOX9Te2iWAZrCWb5FPzcQkgTIXLyr9SSVAfNt4o/8hfsSpbF7LR9GAPq9V7v0zBn39avPxLaT4vDwFapFmfeb0nsMWyhuVvzidwljR9CGmm5j0ZAUA/HTNQgq8SXRNF2+hIDNPKioF9P91zaaqJgxdSGzS2b5ggrzJvF9pn+SPNOtJUCUkulBQxqeAb25sFYLdePT4q/B0vNXmtrU/H2Pi0BJHCV4hRZuKOSjxdT3+haOviwxhEQwKYpKvOjGIrJJ21YrNCjv2e1ZfYdqq9yiSSf2Nd/gldXGOzwRpKQw4fX1brtxMY0XuJ2Zes4HdO/9KzryWLs0bAeFPq3yOKOHwf8z3ywdZZaSsV+cdnL+rHaOuD03vak5DDtyzGxWn7oOXs1+u0bodo6GUOKiv9PjMjWQHAhBR0OHZOH6k4hqSB1XvAPBQ89RMii4E87J9Y9KpKFLI5J9i++PQBC3gqZhjjp9+11T4cC0F87VEVP6tQCmg0ViNZuqxcgW3SKSNohWOJ8oS0jUDdWKNF+0/ga0ex/xGFRO2W6l8pWhASV8P1PLLVseAeY1hJ5aLDs9zp31rSUa7gJI9gq0jAn/08nUHL3a3AO9N8BlhvBZnuY1R6J4Mw3GYldqZSZdbbisZGR8jHkzm4Qdn2w5qk0Jd5rhrp1WwgcIFcq1idjxWx5Y3xHrGNn7q22v3S/sfH2XpFMsiQVhOVJB8tLffC5q5rUlQeOewvM41MsigNzaIKAPqBXZw3SuBr2dHwH5C+TlqFwWzwo64pdBQm/m9YVbBNIJ9oUKUFIqe6OnUVRYGdz+E6103vwWUDgYu0rKmIYDSwLPfTYQmkS9NvH+UqbDdOxzdkbi6bK9x+tOsXEKZTNZfpPHU5gg/try9P5lJXQrEWjRSKeuVNGpjBQj+Z1X7lE6lTX7NqvSgcSgySIReBXXXsTXf79at9fkVTwRGpF21tSlHcqDTLgISmg+Eq+9hSRCKxsJejsqFiY5Zb3EuZOBK/ULvPCbEfA968RxCUjPRvCWCcz2ChW50/O5kuvr+NpMNuldqqsTeE75hBxWDPJlvu2lP69GqwhDzPTKbprUYur5sJxEamVxposCQf1GF0sMyAYOWuq1CFaSRO+NCgXtC19pDM13ZyBK1NdwB5SIwsJmsV3ZFeE3495V20CkKQuqorVrtnB73KM2Pgbyl9pSAX8VJJJX6hqE9btesjXdc7N53fis4cQtug1KrJmpj7vUl0HDGjT1+qmZYxCOrV4zSaF7hhrxET9JpY5S1ZbAK6ARinE5lJ/5/f6z2NwVcGoHjUlNpsiRikiymzRu9f1a/ok0zBrzWgYxRJ+REgS7aX6htfVnqNwNK9TxJSm1/SxGmrsNvRuSdBB5IR1WnlHra4VH6IH5k1/qhYpr0wp8Xb34fD4bXrI6eT4pktuDQ3XQB8sLL20+4lac+73W5De26P6XK1QNDkaCiOl3igCBqMQeoWKdx46rAxq7Q6U8F08Jvmo7hgmKtsfHmsl0/rpleL9hD9VGYw9TS3ShQiMkCJheuoyUbCHipWY+jU+ubxv9rUzsdezH6VJlStvQc6KRq2wXbJAm6xMoCvabuN7XaqyYnffXdlVjfTHz++fhVP/YFKMcEkX52mG6xZooUM+UIERhRYJWcvE0TQIRUgMYvbLWUANceJBARCt/5gtrUFnTSXCiGbTHn2dScuR+SmsxJozwaJuimZSHzpdW2eekR2gGLbhC/HYZ1QUYi6MEgivvQh1ZZfnwXwANn2U2ur/MFJjB+1yyLpRn1cgBhAQzMjJaMjTQ2yrhOdla6TSKlfBxHLPD8kHejshRBUwLPQ/WeS+v35xhfFfQSvAgIFdRfp5stKV0ia0ichXzJAvQ4iotPMvchhX4RGiKm7SuZznmIl/EzRrvgjnSPHXtFlxSy0QtBlCAgIyNh9/CPMFyUAD2z7rtltJZj4+6Wj8mzJ1D2s69Wm/xOXP98klNJOsoO0Bd113f1+T4ZCWqbJPnMpaARi8Ya81fGLZxcWXil//RcoIFA00hEr0IgyqIunSMOjaZvmauU4e/Y9rNWKfw9NTxOwVHnTPk2k/HiW4nH+fJTrspD6TYXsqhMMcbpBTIcvCgBS/vSO3UNob6ebe+k71X7Ko84nKSjEpmnOvChL9FrDGb+JggKO7AHyNRilfiKzQzPYmyCuIflBCPlkKYh4/EF1lG/evrRcFjJkxH1RzCwDT4Ifr61iH0D/SbYIsBwbaxDZxZ30MHVGygQ2A/iklUe7KB02s49mPCKyiYOMemw76JaGUZVtXWyL26oLp2mOCdIOYFQyWfKNL93WAR0EjZy6dLkkXWWSJv7bNwmzDBk1fBUH88ZgY8E6fstipV+hEuODGIR0OhJNb3RcA4G2FiXw+0tLAJ/4YIkOH/ZGHMg0V0EeLdn3SIbdilsia0NZSBu7h/xElUGmjFs1fWfzwGmCMy5qpjwbvFzCrvMbXoUENvhYiO2Fg5p8fEeFPdJCSkQfUn5Xt0GOX6m2KveDCw4JyYSQFRiAxeuJbIRdhgGn07WKBDYB+ETL9VadskR0DBaZGO6nnjvi4d7K5iCyNIsuaIG1BS0kEvyuHNsjK9ZY07cm3PaxLBQUOZHno//8Wr5HxUJUvc9KOxGBS832moIJJDrjBSsTCnaJLCt1xyYJ2KgHxn4lc+y4c7FM3W46oovYmZuIrIY6FosXiQoL+RAa0tZDVLeurboUM39xIZGgOYEPTfYf42/RiT8i/go5Tp7nL95Rqpqp4gO0essNHFI2o5dTsV1ijwmpo9zsV4VGW72QaSc142QamsBoKuFH5hn0KZcSEUisi3O3lOzswpfvmJIeZnPlkNRdlxb1GL+fZKMcz4/RRThR2dX+4lM5tyzM7sKval4Fg8WnSd4EeOhyU7wygXIAn+kozG78PVHHw83GwSdsthL5JjafJwo/omqSB4FqSlanM41Q1+wLfpL+jp2n9Z79n4YNhdgZsAqv/hL2XXj1JiRQU3Bqng+V02s0ZJLWaS2zkKckbHryI5tNhiE7fahFsHKLCK6ogfV3fwKlALJxT2aXprUvT6wxOxN//yEtEax4ZbvFvgh9rT88X5I9pNstC1tH6bjxseZAFQOKJbdQV0pNy6Ixpi5OOV6iFYtEHS2Y42c2rWFiy+A0Eg6M6GBDgmvm6pAcJSZw2YPANCYlBdChNyrssvVkbVDRyb5b4iOfxLlYFQ0d0EbGRuEfHctJAJ5TGvhMi+ZGbV5CbABZae7tEJC8iQkcfspUi5wR3eiV4WedyeuTnbpLbEWR6ZoeKzBcmntwQjy9ZnYlEDAC1w0AJmyXluZ2EYDUd+aqG189LR6lRgt1an1ABz+4p0ZvCWyLw3Z5jBiNJvy25XVrXUNP9fOwEofizc1pQvw+06U2y6wGMTr7QhNMtA9ipFOblGVsSJ0Dq6+P6fj8TlqYdB4vl2zXpkQCArLTXLe7SB2qf/mCGj8GK2J2EwGW/tJpS4Q3POdC0daMcjet7Y4yFO9PxO5uIT4DhxRQe3hhIehzfJb861mbFu9ybJHnlNrxMVtKR4PQJz/3sXS9gydCdm1yJfwgFoB03CL0Osy+3lH+PgvhWEgao3JwWONpi9KSmPhrsBBISY3mQcXgiZnlRfyW0NoOCsCDKUq/kIzjVPRZcJkLP4wfStpkc+lGLitTggliCMJd/sWKI8wVfMP3iIpAEmIQA8g8kC5DC4jvnK/JfHwilmtJdbJRok47u+WEreaSbOI1c/FQDycMzEppKH5fhu5UA45w29L4QpAE7ZxCcoh4Hg5Z6dBSdpOAdMEUJk60Y+r6+p+FOFO556VtQNpiIjAWA3hyacN4hwTwySqtUTyY62eETb/CF6b8td5VjV2YbUk9pttnBlgF954OSirmHCh+IxiasbjifTmEo92gQEK3oHmp8DPpmLW2eu2TSrjiJSafCOxWeWcg6WPXLXWPiOwjZnA/SC1ALejwJDbl7Qv/JrG1Uk8ovWKVFUk0clqpmiOLgWnBXFcIAVtbXU45UfGwRfEonbobsS+iw/0ojtVnWmtb7OqlfpxacvOZPq1ijXCcYO12yOy+X6mn0mHvLnA1ZgWKAGRa0u5g7wPyojtxkwNO0FYc9J+Q1GW5gJ2NY7CCaOMrZkroAkwiGbRyKYhOiy4GXjhUuqkSX8QaWg2zpfCmVqaPJpV81Zdrh6W0DjfyElfi0OpQ/SvE1A/RPCGAwDJoCEb9u5OdwPIbeqLRy06L7shNrXatsXU00HZYRu+cJDkhUsSZ7Ryq1UHTHpBkxHj3xpQIweF8EZpJdh27OEeIlmt1DmKtyW4G0mAcy4LbJv4THRa+AIcktp13EYBbrIEN2MEWolvR5bkVtp9LW/3frv5qZJm1PVps4AK0MYeuu6Fh0zjmEwnRb7+8A/BMll0FjsmKUWuFMqyQfTv4uiuB2pEFZH5p/ouP/059JtTwgoYbNwjovLxlsaeclmu53TNJ6+WS1sPL/D6ihHWori1RxHSwCBeqgT/UfyYd0CgTnD4Wf/Sm9Fi0g1LLRhev9Ugz9aQQms5KIofUUfJFXPVFRPkuGn/8VB++B54lcofPFvw/Hb4d/rV+2ngbOpKFS3tSmQ82tNXL4tVE+Xdki+hYuVafi17T8X9mJAs9EGuugx+y2GLRie3LB1EAkrogqhqYBQ9t4dAxUgtDc2uFIFJn346EtTRJKXlxblh+lrJ1V1paSjwFfTwgI9wWd6484SnbIUFbXuhCOdM083erXEHI6rVsx934/cOma9braUuyocnWxr+7UV7gACyig/cPEk9Ci5Aqf1QAWqEvCEaRXCKrxh7C3kE0vgCLuqbDIiQ9daUnHpe7h7owKt3sSSaHw3ql6cKXqyDX09eP7YEdLHX5RCpQyRQbVzSLio701dVdqU/qBzsCAA9sfr0qFSfmO38tDif/BP6W1cmnxs5gK6qJtZ0Of9OVa/CZeCB2+WL6I/ZFdG19Ljn57u33K9qBWUCvWKSablJyHDK77suAl7xbpZuSIBkAUPnhwPsgwsVLVGmnJQmiqta9Uqg4C5WEzMImVabYWCGmCR1bCNPma/zf1cB77hbvJOBAtvwWGsQaBsfq+Xper6dhNIoabn6CSYLI2upn72nN9G+xZpmN7cMqF4yyPpNOI1tmc7LIfmP8WZvXV0AnOpFVyJZymp4ZgTIAJSJV6ikmwBGuRjW4qW86HlqMYmthUxzTvlpZZtEi0st9DrTofLVy3Sk3DsneG6E3vNRMNf3w8vgtPS9o3PLCmA1HY1KXz+VNB+ObdMIZzWoo3lZgE+NBACCdbFJPg7wcDrsNkk1nRix7UtvDm5okpjv6YyfVz8+7/X7/tCqdNf6lPamDvqKFEBuxIWg+L670kJ0B7iqbkq8X9T4bkq9b8q7Q5/16d/j7UeiFyACshxZf1vjzTamtvDcKRpaRKwbWv3D964GmPQ8rUTymd4xg3PMb9ib3zsosDlrJjFFde5X8tbc1XGIQ/lsFEDlqAC5oQlPWC/WQaRW6eN7Fum7jA/B+mmETawxH7IrsbuDaf3t/3VEjPwgs24a8X12S4HqFOtw/iySQo6kBmAAfuFhPPIhddboOOGANVjNgLeIxYgKfbuk7nAAb80Rzf/APofyDurnF5NQj/XEjgKJSGDICMZCkctc6dGiYfiZLISIo8tbXt/Y9MBb+doNdWlHDHjJ1GAFhJvBdZgOSniKxF5z4YGuL1cTj49uMlLorIiLQuc1v8/dfIidkj93j0BeqRF/mBe/kccDE30ZQX83sDHMOpsAZXmqr5G6+oU8VsNgkI1tEl6I44CtryJQEb0JTN7/N7AxzgMgZXuqru9Emm6XuSPiLSSZE6FEAWjQqyQWjraVrs7btbTet/7te+P4CrYXhGPNe7jD2J2SD9lhN9EpYDaM3VMOQjMfTTFB/1bRcPSNAHtEdE0iGZW9k9XkWbYyT1gNakmWOJJO5ngnqDyDpByH9J2IZCO+CwEdSqCXmKAltkgoWFqTSuirsPCcSAI1ZAvY9bPITa5/Z3y+Bj5pUAvqsGguJAIwdWpEaisobEKFztgF7A6gt844kCYGH2/+aZDKOZLwLoE1JG3Fb5jNxQ6BwWL2/xV7w+0xQz+Np6Ywgc0c8EiGByztQNNjCFa9XSF2QL0IA4wUVgaK/mdBkXDwT1PPsy7m3pztIy4m/JzbzIgGAPrUASSH/g9xEwY4wqPGHBaCxnwHq/WD0cv3BDurqdfo34myJujTIBj5SvpDIhhPt6Gi0YFtOISOwtTSjwzSa+UgBTI29Z/EsVefWv+ha17E3UZ2Euw2oAib/X9aIQBtDiCNS8IVPIPzQ5ijgwACmMtAXpuUKc8Zu1A0hpbfl3Z0JYPKPrUySdsKwFSF2PgWILPog+5znIOAAxyltZV8RHfUuTstdb5V0u7MjBJLd9nxipE8m5BL+WEJX3or1xJYk2XQHJam4obOdJeWA8+kBoJb6uyvj9qqk2xFIECSrbvI9I1lBQdOaBsi62aAVBKT2lfaereYY4DDhiXLmjdk5jnaPBB5+p43tkLTTkfppWsBv8urVJnm2q3awGtrM3zCn7HIseT+FOCB461b3wWQr5pbpPzCN6zaLaoitDMkaXoMNAcIQz/7HMCeRAFjftZ42rd/21/1cw6yRni6LKcj0MxYdWPNlQxCaT3O9/VC+YRVArlj+vRZPUl3feAnm8zrVvZSj4u+cdymwA3I4PL4N0/t8WK+guSIbb1f0nyb+NzpjJzum5JAOX3LYXxP9AZP+7fTHdjr058DsB3T9MbWfia8p+/ffqfVdifrpfy0W39b/eonjfwtl4FK//Spp//A3PofPyheZ1qddGVgSl2frSKac3PFZ1QE0DhhAMlwboDdhgSD2/h7vUxlMCuBamw/GTOyEYAB1cwf8t7V4pP7qzxnAvvp3pk9LJxRXAdywX9PhAzotZAQ+zgAOGXv4YQF05ADS8TC+uEAwXz91gUDK+jv8vjrcOICzAGQcWZI4IP01MsITxEICafncRc46tddXDzcN4HoWgFIbEEvAb6wiiyQ+nnfCCcSYwNfL8Mc9xBGsgBnAyQGESCgB+XgnXXuKD4e9eTUD3NZ5lGKEdrQZwOkBfK0DuFssEK9J1Y31AqFQvOFwegIPhSDZcvh2oBnAqc9SexEGovNfwwSSZQziAW6TlyasS2Ha9Q0DuJoBZAAeaveCBKILUC41QiDaX8UIQVgC0Pz37QIIZwAzAJ26DfhYkIrL5RoBJB6fNTGBpxKAy+W3GcCbtwFf6gA+k0xIaXPnmmz1lRA4ZXEMKgOozQBerWTLnlGLMEwZQLpu8hvbs8WrljRaMfdmXnqIJbhnAGXP6iZrDFpfPilG2NcBXPz90wpqWjr/G67Yk35dXZjA9wqAL/cE4NG2goDOM2dntyPDr3eHv54mOH8NfA7pN9id+clPj7WIQLZt8vHlDb2+vb695PNmkVgGTpYYftOW9wog/IhC8INO0f+p0hPSUOr77bID3P5eLkcNBF4QwA/vc/GjnlV7AC88QvBQAfD1bgA8Rj/wNgclAOnacgGBjzOAPQBc2tvFDGA7ABdr42Iy8G4B7LBh9q4AXJbyC+fuxZruqqycSQi8YwB/5CFva0UAF+ul4Ojm6wxgdwB/YP4We1UAF0+akMC3qQG8Gy/4x5507igDuHgSysDRi2NmAH8IANsEpP6hiwhcHqYFcDMDeI8AtorHX4TAGcAfAsC2ros+OYFVAHczgD8ugGSYuYDAUadnzQDOAJ4ncD8dgLMK/qEBZPNG61p4PQM4AzgJgItXU+iKrGcAVQF8mgHsAqCMwNVsAyoBuNR2M4CdACS7JIUEvswAKgG4mQHsBuDiZTVhYngGcAawfiSlCW8zgAoAzjZgdwAlIekxCKwAOHjUe3ZChjgJvpGPB0T/zyQASgKCP72MDSAdIjIDeHX8Pa9JR+UatCWQ9wV3BlASEBx+z/oM4C0csgdDW+o6bJuS6A/gVATOAF7/eVjxtvTWUzMqAK4WV0vgDODVn5fCLMml1i4cVwHwp04f/CYm8DAD+EMB+GJWOtz+ORWAi5cJCJwBvC3+CIEvUwEoIXD5NAP4wwD4Uh/d0obAgQBcHL6LCBzy3t4PgH/eI4DC8WnZMubxAZTYgQPKwGog+ulmAQR3COCbsC6gRUC4Eoj+qQcg38ctkr6fVNwdAvgi5o8E9v45FYCyl+BpBrBynu8OQKH6a0fg03AASl6DoQoEZwCvV/7J+SNMPU4kAbFuWQmnJgyzYvh+KqJfyxN5bx7AN7OBPyIDv00FIP5xwitYgRnA+5WAL838EQJfWgPYW12K53asPocH8JZV8D1JwLP8Ebn2rS2A5mIcAs2XwQHczABeBX8/neWv8fkPDiB2a0ThmO8vQwM4S8AbkX/NjULDAygpUe09PauaCXmaAbwZ/hpk4AgALnajEDgDeCv6V1OJhYwB4OIARyBwBvDqzuNPwuSXbQsl0OptMgDFkaGeieH7tQFvdTTHg/Apm1HouXbrvPA4AMpik+sBAdzMAF72gJXgGWvWlqyY3lpCO/DLZAAu3ldCAlezBLwXAL8JZYwDELb1El84NUNf/XMyABe+mMA1mCXgXQAo9D90Z8FXTryt2vnCowG4WKyFpmjnuR2zBLx++Vf6JutWeeERAVzsxQQ+zwDePIDfhPKvYmCt22TlxgRQFpI+zADeOIBC/pbrapxlLRya8c/pAJQQ+P3wowN44xNSxfwJgmxCAst24LgAYmoGG6d/v+VYtwagOP8mDPIKtXDJFx4ZwMXfQgK7iK8ZwNvjTyIDV2g6ACVpuQ69So8zgFdx3lT4O09gFcBk8At+FRKoftcP2gzgtcZfmr6C2A700989WRUA34e/5Ndh0nKvZYfmhgH0bxhAcZZ/3dT1sW4aIAmqAKLJhLbqfb8fFXzDAD6a52w6wY1dScc4JwvfVF/X2sFs/T5Av+bb3ajgXaUrbnXj8u+s1BJr4YcF8pEHpwBQ2jH8TeFn3I8K3lUGqNwMgIf/dkyuirNyD8AHAVxOAaBsqY2K0/18NwDuKwBatxx/IZJs0Y1A6IaRpU0D4OJZIgMfO0vAkTIhj4+jP8hNRQXfCIBi/dtyEO5aUjsNKwBCMOnrc25uw9QAHtb//f7dXO39RTKlBEQ3zF/Lbsc/TXH3iFYFMBzPgfpJ7zS/a0Ib8GlJWkrxf+Go69uqANr+7fLX+ka9ietDq/1L0JvYhccE/nEtEvCw5OGRUVdvx24VwPDa6Ysl/Kk8hIdWHZyaO7UR23qt0vPYAL4WZny23jLQJQwYVGzAo3fl/PlIHMpV2k9+8qDeBsDT1GK8bZH0MxwZwCettMFtNAK3VhnAJYw+rxk/5IONkB3NAu2t1xiBQGsBYADG/C7iQYY6fL0GCVjOT2AC/98o9wBExxJ/+JM+vORa6UsQAFuJ7MKwoLg9xyCA5wnUbG9Ul0xYH9iuSHp0G7CMhTbO6m0EIrs2yxt+eCC+Sv5iH4RRIOEPBmFrcUV+jqVp5wnE92JUn+zwu5DAFkb/6ABWsVhqqy9D/fAvJ/QLAL7nuR91/jCBdhB53jPwEfpC/nEF5KF3dr3Bh3DOAQ2h2B+RF+I/BogqxqyCTx88g+dXfp49b7ff4/84jmNZNmwDIL0XoY9/6C+nUV5KiR14PiNfBlDXht5FV1HB1D34iX3It6d/rRXOqnZMmxwTQq3xQIj/IMRnJT/rzkf+MyH8bpL/+W5Ck18xOZBdsIQUdsX1U3mNVQ/7qSY75a/+j+Jp+D7md/Ex10+YaSAm8OzcjgqAy29DA7iuL7pIs9Uvmj7Q4Q+uJm3T1/DazvmpVx3+zrLLTx3omFhxopXepUR1dABfoYjAP1kEU5vwLOcz2tGXZFKhsGH4XIHg6AAungTSic10eoP6DOC9IEhmpYrjSs0Evo0O4GIl2ja1+gO7rpspCZwhGZdA0hf6rL5SpNwTMgqAz+J9Z68L8L7XljOAd0Pgm5xA1DIQPQqAso17DwtwcvTlDODdEPhKt7urETgFgKKdo4TA5wXyp3NEZkJGJ3C1QItYTKB0oP8kAMoIfJD8zgzgjR4n9mNxhZj+XRJh9uEUAC5exQQe6Ea0GcC7icbsEVgsxCWqkiLv10kkICsaqxNI6iWmInDmYwIC4QYkiz9W4t/bXRLAhb+qpCuYafD32a1887kpAqmcW7dPy00GIIkHLmsSiV4wmAm8HwJpM0gs1sKi1RkTAkjei3qilngib3Am8NLgDJXm1v9Bn/XTsuX0rOcJASR9rDWbjBL4iqVj4VtktYO9s/v1P1qxQsvjPGR/eMzSg/rHCa5TYtZ2+MCxDeTf04ZM8RTVuhY+LJfTAVgiMA8Rkc98eforP087eoq/xH+nVAJlkWOTWivhPSQVSPh38Z9xePHUX3/tsrPB/+UfRf89/bynp8p1iC6kfARVWRa7OFYsttSkOKSXSK9wv9/Tiyp8dON5yu4IPunNoB8oh8+2ApeczWaT3QT8j7dvA53HDKAdbEXgtAAWtXAhftlnfEKMAPCiwK4VpuObTWswL1kVHZPKe9c6SmSMrlkBLT4dqmUIAR9/3geUFhva+I5MVZgrIXBdLs3eTwvgIi8PLEbQe3+qH9k1AO0IXEVrMPAsMRFkigYAg/MAwuAoI9AOJ3wfD+LimFXpqez1aQGU1Mb82Z/AY+WLwnE7wRTEki9uXNPNEPij9E1tP2RK2JwSQPEU1cpKkakloCQnsup9W8LqJr+r6Qv+FdjiTas+XcA1BvKRLKygr9CUrYKSCYLm4YIAkm1UAndu1bcZBVQX+V3NaA60lsiB8VAIpZHVied2PpxNikyugmWVCX1lYOxWBvJY71cCoJi/1euYZqctjcVMTKCkOCYn8AIASuoDVz2t8agy6zW4Ev6eNMUSzXEBnJrAL2IZqK+ZwEGuNj2AZCeQQAs/3SWAB63F/rfBAbQaAFxOPD17LeyWWzqAxo2CSwAo1MJ9e5I97ZIvupQ/UUpKE2z4HVbxNQCIpc8/JtYButgI9j59tLUuAqCYwH7IbK4RQHGf2PiX5jTn456ugkAYbcPguLwIgCIt3G6a0k0BKF4nNMGVNQOoK02AG4JA8fAizbYqEarpABREY5baS59PukIVLKzy4ZNJLikBpydQXCKh14YJTwdgXQsv+xmBfnk1wdS3uC1/y/UUiwPOANhlqdsoBNZ9k+kArEVjltpDPwDHnXatfP7W9IsFQZyzRWDaxHbgX0v92gCsykBWl9X5jD3rVVn+afrlzP+zAE7vCx/aVB1PCyCpxS8KwH7IvFbigBcGUHy/pxI7TpsJXBMTuGlB4MQALh7NfDZH363KFQD1px+YvzYATn+LXs8TODWApEZa53Hol0EBvKwT8vdl+asBKCyI1afWEm/f9asDcPEEqa1UKtG5eRV8uFD8uQHA6yBwpV8dgIvnPVxq+rp3ct6/HifkAC/n/0oAhLa4QP4w7Z1BZwi8BIBkk+HjS/9PerkaCSjM/7bfnjYGgPAjikyhDJyYwEUzgZcBcCCza3klAIqXZqy/LS4IIOmPAcLdmpM7a40E3jSAVyIB/9YvrX/rAGofPkK+eLvr1JUJxO+cAZxa/67/z0UB1J13Wv8pKs2bnsCnWQKOaQhcgfyrS0C+LfMf+hVUZ4mbFGYAhzi75QXqnxUAFGvhqXMi4iLpGcD+Rxzrb7+/frCzrwCYV2b84yoI3EvswNkL7mf/wavQv40ASpr0pibwH/cH4OvFA9GilZHTm/jMzpcDeCUEiu3AWwbw4uVYIv2rX6gmogygrr2elT4XkIH6fQF46VTc4Yr4W/zdBKDk2U9NoKhRZJaA3fn7LuLvr8VVAAifK/pvubxOAmcAu543eE38nQNQ0iw+OYG1q5gBHFL/Li9XE1sB0ATtLLCLy8DbBvByYZjX71dk/7UCUEzg5K/MoXIVM4Dd9K95XfKvDYBCAvXlhV03ffCg/Y8AoJC/y9l/LQEUZiMmr1AlA0v1MT/+BwDw5fr4awWgMHE9PYHv62yzxBgpwcsBOFVT0refrk3/tgVQTOD3aQlM8GWs0kUsv49w1y4HoDvNxz5eI381AH+TWGAiAn8/TH65z0///emnn/41RtPCvQN4nfzVAJT6AEIC/17cz5mwGEG7AIBvP12f/acCoDgf9v3vGcAuElCfHMDHK+WvPYBiGQhfZgCVjz81gDGZcXhd8WcZgKuFKoFvM4CqB1QAHHtIeXJ6Na+VPxUAxVr4bgi8VwATAJ7NK9W/igCKC2nvxQ68mApejrmoJvkEWw9eL39qAIpLyS4QjbkrCbi0xttV6IPwa3DN/CkCKCbw+2EGUOWgChH2OMsK34EfRlFgC+af6hefytoVwMXfv98rgZcDEEYDbMOK48UJ+Nje2+32+KxWK9M0IRTu/y2u4Ls1ABd/36sMnA7ARQVAzfZUlDDlbLPb4OOu2bHoIbwR4ug6MX6unL/Fm6baGS/UwuYfM4DtT+UOatB2PbaPHLw+s/P6+koI2z2lZ+84DmbMcVZUrkE+Lbh+Wkw33l3TbS+9ja1GMwgJXM8AdgYQiyxomybRmrC2lElylp3PlcT/+CmnhfSfWqlt0QDdv2cAOwPIuBiOsUb+fv9rccUAthNkAgIn7xK5NwAnOldl/3UGUEDgDOBNAHh1/HVSwaJozAzgLQB4ffwtHsxOANZk4AzgDQB4hfxVJzG3j+dVCJwBvH4Aryj/MQCAi1KJj/79ZQbw6iXg/hrve3E8lr5UwahI4BwHvH4Ar/QZPRTuhuKI4JxA/aeHGcD25yf9Ivx9u84bnw+9UNajbz/Rv6svf7qDyvwJAVxfAMALzB9XIJBi1GFF09v6O8bv+9NiMQPY0ewZEbnSWV+xjHhZkatdrjsV1//9ePAXM4BqN3wYI1CSJaYrtfF/aG0MNE3LMVdPV16u9Hb411/309929QAK6zlUQOOLTTWNMWbSUgZambVy3P2OnudnANjaofnMANaVTrXaoFqCoGcVMWZ6Vvys9/sd/o+HD4YMAYTP/ABnANXsQNOEeUFgfmxS9Ld+wrLMdTebzSs+gJ7f5kd03+f/A20/i0Iz7vosAAAAAElFTkSuQmCC" alt=""><p>Willkommen bei EAN Beauty</p></div>
+
+    <!-- ========================================== -->
+    <!-- 1. SAUBERER, RUHIGER HEADER (KEIN ADMIN!)  -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-nude-200/80">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo + Studio Name -->
+            <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+                <div id="header-logo" class="w-11 h-11 rounded-2xl bg-white border border-nude-200 p-1.5 flex items-center justify-center overflow-hidden shadow-subtle transition-transform duration-300 group-hover:scale-105">
+                    <!-- Logo wird per JS eingesetzt -->
+                </div>
+                <div class="flex flex-col">
+                    <span id="header-title" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-none">EAN Beauty</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-rosebrand font-medium mt-1">Make-up Atelier</span>
+                </div>
+            </a>
+
+            <!-- Minimalistische Navigation -->
+            <nav class="flex items-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium text-ink-muted">
+                <a href="#leistungen" class="hover:text-rosebrand transition-colors hidden sm:inline">Leistungen</a>
+                <a href="#kontakt" class="hover:text-rosebrand transition-colors hidden sm:inline">Kontakt</a>
+                <a href="#termine" class="px-5 py-2.5 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white font-semibold tracking-wide shadow-sm hover:shadow-editorial transition-all duration-300">
+                    Termine
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HAUPTINHALT                                -->
+    <!-- ========================================== -->
+    <main id="top" class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- 2. LUXURIÖSER HERO-BEREICH                 -->
+        <!-- ========================================== -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-nude-100/80 via-nude-50 to-nude-50 pt-14 pb-20 sm:pt-20 sm:pb-28">
+            <!-- Zarte dekorative Glows -->
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-nude-200/40 blur-3xl"></div>
+
+            <div class="relative max-w-3xl mx-auto px-5 sm:px-8 text-center animate-fade-up">
+                <!-- Zentriertes Lotus-EAN-Logo -->
+                <div id="hero-logo" class="w-44 h-36 sm:w-56 sm:h-44 mx-auto mb-6 flex items-center justify-center">
+                    <!-- Logo via JS -->
+                </div>
+
+                <!-- Edler Untertitel -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-nude-200 text-rosebrand-deep text-[11px] font-semibold uppercase tracking-[0.2em] mb-6 shadow-subtle">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rosebrand"></span>
+                    Exklusive Make-up Termine
+                </div>
+
+                <h1 id="hero-title" class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-ink tracking-tight leading-[1.08] mb-6">
+                    EAN Beauty
+                </h1>
+
+                <p id="hero-subtitle" class="text-sm sm:text-base md:text-lg text-ink-muted font-light leading-relaxed max-w-xl mx-auto mb-10">
+                    Zeitlose Eleganz, makellose Hautbilder und maßgeschneiderte Looks für deinen besonderen Anlass – von dezentem Tages-Make-up bis zum strahlenden Braut-Styling.
+                </p>
+
+                <!-- Klare CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="#termine" class="w-full sm:w-auto px-9 py-4 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-sm font-semibold tracking-wide shadow-editorial transition-all duration-300">
+                        Termin buchen
+                    </a>
+                    <a href="#leistungen" class="w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-nude-100 text-ink border border-nude-300 text-sm font-medium tracking-wide transition-all duration-300">
+                        Leistungen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. ÜBER / INFOS-LEISTE (3 HIGHLIGHT-KARTEN)-->
+        <!-- ========================================== -->
+        <section class="py-6 sm:py-10 bg-nude-50">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Individuelle Beratung</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Jeder Look wird präzise auf deinen Hauttyp, deine Gesichtszüge und deinen persönlichen Stil abgestimmt.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Premium-Produkte</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Hochwertige, langanhaltende Texturen für ein schwereloses Gefühl und makellose Fototauglichkeit.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-3xl p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-nude-100 border border-nude-200 flex items-center justify-center shrink-0 text-rosebrand">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-ink mb-1">Wohlfühl-Atmosphäre</h3>
+                            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">Ruhige, persönliche Termine mit viel Zeit für deine Wünsche in einem stilvollen Umfeld.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. LEISTUNGEN & PREISE                     -->
+        <!-- ========================================== -->
+        <section id="leistungen" class="py-16 sm:py-24 bg-nude-50">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Das Angebot</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mt-2.5 mb-3">Leistungen & Preise</h2>
+                    <p class="text-sm text-ink-muted">Wähle deine Wunschleistung – sie wird automatisch für deine Terminbuchung vorgemerkt.</p>
+                </div>
+
+                <div id="client-services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamisch via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. INTERAKTIVER TERMINKALENDER & BUCHUNG   -->
+        <!-- ========================================== -->
+        <section id="termine" class="py-16 sm:py-24 bg-gradient-to-b from-nude-100/70 via-nude-100/40 to-nude-50 border-y border-nude-200/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Online-Buchung</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink mt-2.5 mb-3">Wähle deinen Wunschtermin</h2>
+                    <p class="text-sm text-ink-muted">Rosa markierte Tage zeigen freie Termine. Wähle Tag und Uhrzeit und trage dich direkt ein.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                    <!-- Monatskalender -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <button onclick="changeMonth(-1)" class="w-10 h-10 rounded-full border border-nude-200 text-ink hover:bg-nude-100 hover:text-rosebrand flex items-center justify-center transition-colors" aria-label="Vorheriger Monat">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <h3 id="client-month-label" class="font-serif text-2xl sm:text-3xl font-semibold text-ink capitalize">Monat Jahr</h3>
+                            <button onclick="changeMonth(1)" class="w-10 h-10 rounded-full border border-nude-200 text-ink hover:bg-nude-100 hover:text-rosebrand flex items-center justify-center transition-colors" aria-label="Nächster Monat">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink-subtle uppercase tracking-wider mb-3">
+                            <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+                        </div>
+
+                        <div id="client-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                            <!-- Kalendertage via JS -->
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-5 mt-6 pt-5 border-t border-nude-200/70 text-xs text-ink-muted">
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-nude-100 border border-rosebrand/60"></span> Freie Termine</span>
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rosebrand"></span> Ausgewählt</span>
+                            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-zinc-100 border border-zinc-200"></span> Belegt</span>
+                        </div>
+                    </div>
+
+                    <!-- Uhrzeiten & Buchungsformular -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Uhrzeiten -->
+                        <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-7">
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Verfügbare Zeiten</span>
+                            <h4 id="client-selected-date" class="font-serif text-2xl font-semibold text-ink mt-1 mb-5">Bitte Tag wählen</h4>
+                            <div id="client-slots-list" class="grid grid-cols-2 sm:grid-cols-2 gap-2.5">
+                                <!-- Uhrzeit-Buttons via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Buchungsformular -->
+                        <div id="inline-booking-card" class="bg-white rounded-3xl border border-nude-200 shadow-editorial p-6 sm:p-7">
+                            <div id="booking-form-wrapper">
+                                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Termin anfragen</span>
+                                <h4 class="font-serif text-2xl font-semibold text-ink mt-1 mb-4">Deine Angaben</h4>
+
+                                <!-- Gewählter Termin Chip -->
+                                <div id="selected-slot-chip" class="mb-4 px-4 py-2.5 rounded-2xl bg-nude-100/80 border border-nude-200 text-xs font-medium text-ink flex items-center justify-between gap-2">
+                                    <span>Bitte oben eine freie Uhrzeit wählen</span>
+                                    <span class="w-2 h-2 rounded-full bg-nude-300"></span>
+                                </div>
+
+                                <form onsubmit="submitInlineBooking(event)" class="space-y-3.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Gewünschte Leistung *</label>
+                                        <select id="book-service" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Dein Name *</label>
+                                        <input type="text" id="book-name" required placeholder="z. B. Sara M." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Telefonnummer / WhatsApp *</label>
+                                        <input type="tel" id="book-phone" required placeholder="z. B. +49 170 ..." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Optionale Notiz</label>
+                                        <textarea id="book-note" rows="2" placeholder="Anlass, Wünsche, Hauttyp..." class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:border-rosebrand focus:bg-white transition-colors"></textarea>
+                                    </div>
+                                    <button type="submit" id="book-submit-btn" class="w-full py-3.5 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-sm font-semibold tracking-wide shadow-editorial transition-all duration-300 mt-1">
+                                        Termin verbindlich anfragen
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Bestätigungsansicht nach Buchung -->
+                            <div id="booking-success-view" class="hidden text-center py-6 space-y-4">
+                                <div class="w-14 h-14 mx-auto rounded-full bg-nude-100 border border-nude-300 flex items-center justify-center text-rosebrand">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-serif text-3xl font-semibold text-ink">Vielen Dank!</h4>
+                                    <p id="booking-success-text" class="text-sm text-ink-muted mt-2 leading-relaxed"></p>
+                                </div>
+                                <button onclick="resetBookingForm()" class="px-6 py-2.5 rounded-full bg-nude-100 hover:bg-nude-200 text-rosebrand-deep text-xs font-semibold transition-colors">
+                                    Weiteren Termin ansehen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. KONTAKT-SEKTION                         -->
+        <!-- ========================================== -->
+        <section id="kontakt" class="py-16 sm:py-24 bg-nude-50">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="editorial-card rounded-[2rem] p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-7 space-y-4">
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Persönlich für dich da</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Rücksprache & Kontakt</h2>
+                        <p id="client-notes" class="text-sm text-ink-muted leading-relaxed whitespace-pre-line pt-1"></p>
+                    </div>
+                    <div class="md:col-span-5 bg-nude-100/70 rounded-3xl border border-nude-200 p-6 sm:p-7 space-y-5">
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold">Leitung & Rücksprache</span>
+                                <span id="client-contact-name" class="font-serif text-2xl font-semibold text-ink">Alhala Nazari</span>
+                            </div>
+                            <div class="pt-2 border-t border-nude-200/80">
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold mb-0.5">E-Mail</span>
+                                <a id="client-contact-email-link" href="mailto:niaelbeuty@gmail.com" class="text-rosebrand-deep font-medium hover:underline break-all">niaelbeuty@gmail.com</a>
+                            </div>
+                            <div class="pt-2 border-t border-nude-200/80">
+                                <span class="block text-[10px] uppercase tracking-[0.2em] text-ink-subtle font-semibold mb-0.5">Telefon / WhatsApp</span>
+                                <a id="client-contact-phone-link" href="tel:+4915904971782" class="text-ink font-semibold hover:text-rosebrand transition-colors">+49 1590 4971782</a>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <a id="btn-call" href="tel:+4915904971782" class="py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold text-center transition-colors">
+                                Anrufen
+                            </a>
+                            <button type="button" onclick="copyPhone()" class="py-3 rounded-full bg-white hover:bg-nude-200/50 text-ink border border-nude-300 text-xs font-semibold text-center transition-colors">
+                                Nr. kopieren
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7. DEZENTER FOOTER (MIT ADMIN-LOGIN)       -->
+    <!-- ========================================== -->
+    <footer class="bg-white border-t border-nude-200/80 py-9">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-subtle">
+            <div class="flex items-center gap-3">
+                <div id="footer-logo" class="w-8 h-8 rounded-xl bg-nude-100 border border-nude-200 p-1 flex items-center justify-center overflow-hidden"></div>
+                <span>© <span id="footer-year"></span> <strong id="footer-title" class="text-ink font-medium">EAN Beauty</strong>. Alle Rechte vorbehalten.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <span id="footer-contact-name">Alhala Nazari</span>
+                <button onclick="openLoginModal()" class="text-[11px] text-zinc-400 hover:text-rosebrand transition-colors underline underline-offset-4">
+                    Admin-Login
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- ADMIN LOGIN MODAL                          -->
+    <!-- ========================================== -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl border border-nude-200 shadow-2xl max-w-sm w-full p-7">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Geschützter Bereich</span>
+                    <h3 class="font-serif text-3xl font-semibold text-ink">Admin-Login</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="w-9 h-9 rounded-full bg-nude-100 text-ink-muted hover:text-ink flex items-center justify-center transition-colors">✕</button>
+            </div>
+            <p class="text-xs text-ink-muted mb-5">Bitte gib dein Passwort ein, um Termine, Leistungen und das Studio-Design zu verwalten.</p>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <input type="password" id="login-pin-input" required placeholder="Passwort eingeben" autocomplete="current-password" class="w-full px-4 py-3 rounded-2xl border border-nude-200 text-sm bg-nude-50/50 focus:outline-none focus:ring-2 focus:ring-rosebrand/20 focus:border-rosebrand">
+                <p id="login-error" class="hidden text-xs text-rose-600 font-medium">Das Passwort ist leider nicht korrekt.</p>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeLoginModal()" class="flex-1 py-3 rounded-full border border-nude-200 text-ink-muted text-xs font-semibold hover:bg-nude-100 transition-colors">Abbrechen</button>
+                    <button type="submit" class="flex-1 py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold transition-colors">Einloggen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VERSTECKTES ADMIN-DASHBOARD (MODAL/OVERLAY)-->
+    <!-- ========================================== -->
+    <div id="admin-overlay" class="hidden fixed inset-0 z-50 bg-nude-50 overflow-y-auto">
+        <!-- Admin Topbar -->
+        <div class="sticky top-0 z-20 glass-header border-b border-nude-200 px-5 sm:px-8 h-20 flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-rosebrand">Administration</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-none">Studio verwalten</h2>
+            </div>
+            <button onclick="logoutAdmin()" class="px-5 py-2.5 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold tracking-wide transition-colors">
+                Ausloggen
+            </button>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8">
+            <!-- 4 klare Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button id="tab-btn-bookings" onclick="setAdminTab('bookings')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand text-white shadow-sm">
+                    Buchungen (<span id="admin-bookings-count">0</span>)
+                </button>
+                <button id="tab-btn-calendar" onclick="setAdminTab('calendar')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Kalender verwalten
+                </button>
+                <button id="tab-btn-services" onclick="setAdminTab('services')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Leistungen & Texte
+                </button>
+                <button id="tab-btn-settings" onclick="setAdminTab('settings')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand">
+                    Logo & PIN
+                </button>
+            </div>
+
+            <!-- TAB 1: Buchungen -->
+            <div id="tab-panel-bookings" class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                <h3 class="font-serif text-2xl font-semibold text-ink mb-5">Eingegangene Kundentermine</h3>
+                <div id="admin-all-bookings" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB 2: Kalender verwalten -->
+            <div id="tab-panel-calendar" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <button onclick="changeMonth(-1)" class="w-9 h-9 rounded-full border border-nude-200 hover:bg-nude-100 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <h3 id="admin-month-label" class="font-serif text-2xl font-semibold text-ink capitalize">Monat Jahr</h3>
+                        <button onclick="changeMonth(1)" class="w-9 h-9 rounded-full border border-nude-200 hover:bg-nude-100 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink-subtle uppercase mb-2">
+                        <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+                    </div>
+                    <div id="admin-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-nude-200 shadow-subtle p-6">
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-rosebrand">Gewählter Tag</span>
+                    <h4 id="admin-selected-date" class="font-serif text-2xl font-semibold text-ink mt-0.5 mb-4">Tag wählen</h4>
+                    <form onsubmit="adminAddSlot(event)" class="flex gap-2 mb-5">
+                        <input type="time" id="admin-slot-time" value="14:00" required class="flex-1 px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold">+ Slot</button>
+                    </form>
+                    <div id="admin-slots-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Leistungen & Texte -->
+            <div id="tab-panel-services" class="hidden space-y-6">
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-5">Studio-Texte & Kontaktdaten</h3>
+                    <form onsubmit="adminSaveSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Studio-Name</label>
+                            <input type="text" id="set-title" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Hero-Begrüßungstext</label>
+                            <textarea id="set-subtitle" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Hinweise im Kontaktbereich</label>
+                            <textarea id="set-notes" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Leitung</label>
+                                <input type="text" id="set-contact-name" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">E-Mail</label>
+                                <input type="email" id="set-contact-email" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Telefon</label>
+                                <input type="text" id="set-contact-phone" required class="w-full px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            </div>
+                        </div>
+                        <button type="submit" class="px-7 py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold">
+                            Änderungen speichern
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-4">Neue Leistung hinzufügen</h3>
+                    <form onsubmit="adminAddService(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <input type="text" id="new-svc-name" required placeholder="Name (z. B. Wimpern & Styling)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-price" required placeholder="Preis (z. B. 45 €)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-duration" required placeholder="Dauer (z. B. 30 Min.)" class="px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <input type="text" id="new-svc-desc" required placeholder="Kurze Beschreibung..." class="sm:col-span-2 px-4 py-2.5 rounded-xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold">+ Hinzufügen</button>
+                    </form>
+                    <h4 class="font-serif text-xl font-semibold text-ink mb-3">Aktuelle Leistungen</h4>
+                    <div id="admin-services-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: Logo & PIN -->
+            <div id="tab-panel-settings" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8 text-center">
+                    <h3 class="font-serif text-2xl font-semibold text-ink mb-1">Studio-Logo</h3>
+                    <p class="text-xs text-ink-muted mb-5">Lade dein Logo hoch. Es wird automatisch auf max. 400px komprimiert, dauerhaft gespeichert und sofort im Header, Hero & Footer aktualisiert.</p>
+                    <div id="admin-logo-preview" class="w-44 h-36 mx-auto mb-5 rounded-2xl bg-nude-100/70 border border-nude-200 p-3 flex items-center justify-center overflow-hidden"></div>
+                    <div class="space-y-2.5">
+                        <label class="block w-full cursor-pointer py-3 rounded-full bg-rosebrand hover:bg-rosebrand-deep text-white text-xs font-semibold transition-colors">
+                            Eigenes Logo hochladen
+                            <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="resetLogo()" class="w-full py-2.5 rounded-full border border-nude-200 text-ink-muted hover:bg-nude-100 text-xs font-medium transition-colors">
+                            Standard-Logo wiederherstellen
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-nude-200 shadow-subtle p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-ink mb-1">PIN / Passwort ändern</h3>
+                        <p class="text-xs text-ink-muted mb-5">Lege hier ein neues Passwort für deinen geschützten Admin-Bereich fest.</p>
+                        <form onsubmit="adminChangePin(event)" class="space-y-3.5">
+                            <input type="password" id="new-admin-pin" minlength="6" required placeholder="Neues Passwort (min. 6 Zeichen)" class="w-full px-4 py-3 rounded-2xl border border-nude-200 text-sm focus:outline-none focus:border-rosebrand">
+                            <button type="submit" class="w-full py-3 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold transition-colors">
+                                Passwort speichern
+                            </button>
+                        </form>
+                    </div>
+                    <p class="text-[11px] text-ink-subtle mt-6 pt-4 border-t border-nude-200/70">
+                        Änderungen werden lokal im Browser sowie – sobald angebunden – in Echtzeit online gespeichert.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TOAST BENACHRICHTIGUNG                     -->
+    <!-- ========================================== -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5 toast-enter">
+        <span class="w-2 h-2 rounded-full bg-rosebrand"></span>
+        <span id="toast-msg">Gespeichert</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE & ANWENDUNGSLOGIK                 -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, updatePassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, collection, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // HIER deine Firebase-Daten eintragen
+        const firebaseConfig = {
+            apiKey: "AIzaSyCWFPeM4jkHc_f577ZQvQwk1MAUsRS54nQ",
+            authDomain: "niael-ec789.firebaseapp.com",
+            projectId: "niael-ec789",
+            appId: "1:323021159482:web:7f76da539ff2c12eee0903"
+        };
+        const ADMIN_EMAIL = "niaelbeauty@gmail.com"; // Login-E-Mail des Admins
+
+        const STORAGE_KEY = 'ean_beauty_studio_v2';
+
+        // Feines, symmetrisches Lotus-EAN-SVG-Logo auf transparentem Grund
+        const DEFAULT_LOGO_SVG = `
+        <svg viewBox="0 0 360 260" class="w-full h-full object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#ec4899" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M180 134 C162 108 162 72 180 42 C198 72 198 108 180 134 Z"/>
+                <path d="M180 134 C148 120 134 86 148 56 C160 76 169 100 180 134 Z"/>
+                <path d="M180 134 C212 120 226 86 212 56 C200 76 191 100 180 134 Z"/>
+                <path d="M180 134 C132 130 104 104 112 74 C132 84 152 104 180 134 Z"/>
+                <path d="M180 134 C228 130 256 104 248 74 C228 84 208 104 180 134 Z"/>
+                <path d="M180 134 C122 142 86 126 82 102 C110 104 142 116 180 134 Z"/>
+                <path d="M180 134 C238 142 274 126 278 102 C250 104 218 116 180 134 Z"/>
+                <path d="M180 134 C148 152 102 154 68 142 C56 138 50 148 56 156" stroke-width="2.6"/>
+                <path d="M114 149 C102 138 90 136 84 146 C94 154 104 154 114 149 Z" stroke-width="2.4" fill="#fdf2f8"/>
+                <path d="M180 134 C212 152 258 154 292 142 C304 138 310 148 304 156" stroke-width="2.6"/>
+                <path d="M246 149 C258 138 270 136 276 146 C266 154 256 154 246 149 Z" stroke-width="2.4" fill="#fdf2f8"/>
+            </g>
+            <g stroke="#ec4899" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M138 184 L100 184 L100 232 L138 232"/>
+                <path d="M100 208 L132 208"/>
+                <path d="M158 232 L180 184 L202 232"/>
+                <path d="M166 216 L194 216"/>
+                <path d="M222 232 L222 184 L260 232 L260 184"/>
+            </g>
+        </svg>`;
+
+        const MONTH_NAMES = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+        function formatDateKey(y, m, d) {
+            return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        function formatDateDE(key) {
+            if (!key) return '';
+            const [y, m, d] = key.split('-').map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        function getDefaultState() {
+            return {
+                title: 'EAN Beauty',
+                subtitle: 'Zeitlose Eleganz, makellose Hautbilder und maßgeschneiderte Looks für deinen besonderen Anlass – von dezentem Tages-Make-up bis zum strahlenden Braut-Styling.',
+                notes: 'Bitte komme möglichst ungeschminkt und mit gepflegter Haut zu deinem Termin.\nKostenlose Stornierung oder Umbuchung bis 24 Stunden vorher möglich.\nFür Braut-Pakete und individuelle Rücksprachen erreichst du mich jederzeit direkt.',
+                contactName: 'Alhala Nazari',
+                contactEmail: 'niaelbeuty@gmail.com',
+                contactPhone: '+49 1590 4971782',
+                customLogo: null,
+                services: [
+                    { id: 'svc-1', name: 'Tages-Make-up', price: '65 €', duration: '45 Min.', description: 'Frischer, strahlender Look für Business, Shootings oder deinen Alltag.' },
+                    { id: 'svc-2', name: 'Abend- / Glam-Make-up', price: '85 €', duration: '60 Min.', description: 'Ausdrucksstarkes Event-Make-up mit perfektem Glow und langem Halt.' },
+                    { id: 'svc-3', name: 'Braut-Make-up inkl. Probe', price: '220 €', duration: '120 Min.', description: 'Individuelles Probetermin-Styling und makelloses Hochzeits-Make-up am großen Tag.' },
+                    { id: 'svc-4', name: 'Wimpern & Styling', price: '45 €', duration: '30 Min.', description: 'Dezent gesetzte Einzelwimpern und perfektes Finish für deinen Blick.' }
+                ],
+                schedule: {}
+            };
+        }
+
+        let state = getDefaultState();
+        let isAdminLoggedIn = false;
+        const today = new Date();
+        let viewYear = today.getFullYear();
+        let viewMonth = today.getMonth();
+        let selectedDateKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+        let selectedSlot = null; // { dateKey, slotId, time }
+
+        let db = null, auth = null, slots = [], bookings = {}, stopBookings = null;
+
+        function rebuildSchedule() {
+            const schedule = {};
+            [...slots].sort((a, b) => a.time.localeCompare(b.time)).forEach(s => {
+                (schedule[s.date] ||= []).push({ id: s.id, time: s.time, status: s.status, booking: bookings[s.id] || null });
+            });
+            state.schedule = schedule;
+            renderAll();
+        }
+
+        function initFirebase() {
+            if (firebaseConfig.apiKey === 'HIER_EINTRAGEN') {
+                showToast('Datenbank noch nicht eingerichtet.');
+                return;
+            }
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            const fail = err => { console.warn(err); showToast('Verbindung zur Datenbank fehlgeschlagen.'); };
+
+            onSnapshot(doc(db, 'studio', 'main'), snap => {
+                if (!snap.exists()) return;
+                state = { ...getDefaultState(), ...snap.data(), schedule: state.schedule };
+                renderAll();
+                if (isAdminLoggedIn) populateSettingsForm();
+            }, fail);
+            onSnapshot(collection(db, 'slots'), snap => {
+                slots = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+                rebuildSchedule();
+            }, fail);
+            // Kundendaten werden nur für den angemeldeten Admin geladen
+            onAuthStateChanged(auth, user => {
+                if (stopBookings) stopBookings();
+                stopBookings = null;
+                bookings = {};
+                isAdminLoggedIn = !!user;
+                if (user) stopBookings = onSnapshot(collection(db, 'bookings'), snap => {
+                    bookings = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+                    rebuildSchedule();
+                }, fail);
+                else rebuildSchedule();
+            });
+        }
+
+        async function guard(action) {
+            try {
+                if (!db) throw new Error('nicht eingerichtet');
+                await action();
+            } catch (e) {
+                console.warn(e);
+                showToast('Speichern fehlgeschlagen.');
+                throw e;
+            }
+        }
+
+        function persistState() {
+            const { schedule, ...studio } = state;
+            return guard(() => setDoc(doc(db, 'studio', 'main'), studio));
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function esc(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+        }
+
+        function compressImage(file, maxWidth = 400, quality = 0.85) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ========================
+        // RENDERING
+        // ========================
+        function renderLogos() {
+            const html = state.customLogo
+                ? `<img src="${state.customLogo}" alt="EAN Beauty Logo" class="w-full h-full object-contain rounded-xl">`
+                : DEFAULT_LOGO_SVG;
+            ['header-logo', 'hero-logo', 'footer-logo', 'admin-logo-preview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            });
+        }
+
+        function renderTexts() {
+            document.getElementById('header-title').textContent = state.title;
+            document.getElementById('hero-title').textContent = state.title;
+            document.getElementById('footer-title').textContent = state.title;
+            document.getElementById('hero-subtitle').textContent = state.subtitle;
+            document.getElementById('client-notes').textContent = state.notes;
+            document.getElementById('client-contact-name').textContent = state.contactName;
+            document.getElementById('footer-contact-name').textContent = state.contactName;
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const cleanTel = (state.contactPhone || '').replace(/[^+\d]/g, '');
+            const emailEl = document.getElementById('client-contact-email-link');
+            emailEl.href = `mailto:${state.contactEmail}`;
+            emailEl.textContent = state.contactEmail;
+
+            const phoneEl = document.getElementById('client-contact-phone-link');
+            phoneEl.href = `tel:${cleanTel}`;
+            phoneEl.textContent = state.contactPhone;
+            document.getElementById('btn-call').href = `tel:${cleanTel}`;
+        }
+
+        function renderServices() {
+            const grid = document.getElementById('client-services-grid');
+            grid.innerHTML = state.services.map(s => `
+                <div class="editorial-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-2.5">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">${esc(s.name)}</h3>
+                            <span class="shrink-0 px-3.5 py-1 rounded-full bg-nude-100 border border-nude-200 text-rosebrand-deep text-xs font-semibold">${esc(s.price)}</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed">${esc(s.description)}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-nude-200/70 flex items-center justify-between text-xs">
+                        <span class="text-ink-subtle font-medium">Dauer: ${esc(s.duration)}</span>
+                        <button onclick="selectServiceAndScroll('${esc(s.name).replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full bg-nude-100 hover:bg-rosebrand text-rosebrand-deep hover:text-white font-semibold transition-all">
+                            Buchen →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Select im Buchungsformular befüllen
+            const select = document.getElementById('book-service');
+            const prev = select.value;
+            select.innerHTML = state.services.map(s => `<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.price)})</option>`).join('');
+            if (prev && state.services.some(s => s.name === prev)) select.value = prev;
+        }
+
+        function selectServiceAndScroll(serviceName) {
+            const select = document.getElementById('book-service');
+            if (select) select.value = serviceName;
+            document.getElementById('termine').scrollIntoView({ behavior: 'smooth' });
+            showToast(`„${serviceName}“ wurde vorausgewählt.`);
+        }
+
+        function changeMonth(delta) {
+            viewMonth += delta;
+            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            renderCalendars();
+        }
+
+        function selectDate(key) {
+            selectedDateKey = key;
+            selectedSlot = null;
+            updateSelectedSlotChip();
+            renderCalendars();
+            renderClientSlots();
+            renderAdminSlots();
+        }
+
+        function renderCalendars() {
+            const label = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+            document.getElementById('client-month-label').textContent = label;
+            document.getElementById('admin-month-label').textContent = label;
+
+            const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+            const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+            let cHtml = '', aHtml = '';
+            for (let i = 0; i < offset; i++) { cHtml += '<div></div>'; aHtml += '<div></div>'; }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const key = formatDateKey(viewYear, viewMonth, d);
+                const slots = state.schedule[key] || [];
+                const free = slots.filter(s => s.status === 'free').length;
+                const booked = slots.filter(s => s.status === 'booked').length;
+                const isSel = key === selectedDateKey;
+                const isToday = key === todayKey;
+
+                let cCls = 'h-11 sm:h-12 rounded-2xl text-xs sm:text-sm font-medium flex flex-col items-center justify-center transition-all ';
+                if (isSel) {
+                    cCls += 'bg-rosebrand text-white font-semibold shadow-sm';
+                } else if (free > 0) {
+                    cCls += 'bg-nude-100 text-rosebrand-deep border border-nude-300/80 hover:bg-nude-200';
+                } else {
+                    cCls += 'bg-zinc-50 text-zinc-400 hover:bg-zinc-100';
+                }
+                if (isToday && !isSel) cCls += ' ring-1 ring-rosebrand/50';
+
+                cHtml += `<button onclick="selectDate('${key}')" class="${cCls}"><span>${d}</span>${free > 0 ? `<span class="w-1 h-1 rounded-full mt-0.5 ${isSel ? 'bg-white' : 'bg-rosebrand'}"></span>` : ''}</button>`;
+
+                let aCls = 'h-11 sm:h-12 rounded-2xl text-xs sm:text-sm font-medium flex flex-col items-center justify-center border transition-all ';
+                aCls += isSel ? 'bg-rosebrand text-white border-rosebrand font-semibold'
+                    : slots.length > 0 ? 'bg-white border-nude-200 text-ink hover:border-rosebrand'
+                    : 'bg-zinc-50 border-transparent text-ink-subtle';
+
+                aHtml += `<button onclick="selectDate('${key}')" class="${aCls}"><span>${d}</span><span class="flex gap-0.5 mt-0.5">${free ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-white' : 'bg-emerald-400'}"></span>` : ''}${booked ? `<span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-amber-200' : 'bg-rosebrand'}"></span>` : ''}</span></button>`;
+            }
+
+            document.getElementById('client-calendar-grid').innerHTML = cHtml;
+            document.getElementById('admin-calendar-grid').innerHTML = aHtml;
+        }
+
+        function renderClientSlots() {
+            document.getElementById('client-selected-date').textContent = formatDateDE(selectedDateKey);
+            const slots = (state.schedule[selectedDateKey] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+            const list = document.getElementById('client-slots-list');
+
+            if (slots.length === 0) {
+                list.innerHTML = `<div class="col-span-2 p-5 rounded-2xl bg-nude-100/60 text-center text-xs text-ink-muted">Keine Termine an diesem Tag hinterlegt.</div>`;
+                return;
+            }
+
+            list.innerHTML = slots.map(slot => {
+                if (slot.status !== 'free') {
+                    return `<div class="px-4 py-3 rounded-2xl bg-zinc-50 border border-zinc-200 text-zinc-400 text-xs font-medium text-center line-through">${slot.time} Uhr</div>`;
+                }
+                const isPicked = selectedSlot && selectedSlot.slotId === slot.id && selectedSlot.dateKey === selectedDateKey;
+                return `<button onclick="pickSlot('${selectedDateKey}','${slot.id}','${slot.time}')" class="px-4 py-3 rounded-2xl text-xs font-semibold transition-all border ${isPicked ? 'bg-rosebrand text-white border-rosebrand shadow-sm' : 'bg-nude-100/60 hover:bg-nude-200 text-ink border-nude-200 hover:border-rosebrand'}">${slot.time} Uhr</button>`;
+            }).join('');
+        }
+
+        function pickSlot(dateKey, slotId, time) {
+            selectedSlot = { dateKey, slotId, time };
+            updateSelectedSlotChip();
+            renderClientSlots();
+            document.getElementById('booking-form-wrapper').classList.remove('hidden');
+            document.getElementById('booking-success-view').classList.add('hidden');
+        }
+
+        function updateSelectedSlotChip() {
+            const chip = document.getElementById('selected-slot-chip');
+            if (selectedSlot) {
+                chip.innerHTML = `<span class="text-rosebrand-deep font-semibold">${formatDateDE(selectedSlot.dateKey)} • ${selectedSlot.time} Uhr</span><span class="w-2 h-2 rounded-full bg-rosebrand"></span>`;
+            } else {
+                chip.innerHTML = `<span class="text-ink-muted">Bitte oben eine freie Uhrzeit wählen</span><span class="w-2 h-2 rounded-full bg-nude-300"></span>`;
+            }
+        }
+
+        async function submitInlineBooking(e) {
+            e.preventDefault();
+            if (!selectedSlot) {
+                showToast('Bitte wähle zuerst einen freien Tag und eine Uhrzeit.');
+                return;
+            }
+            const slot = (state.schedule[selectedSlot.dateKey] || []).find(s => s.id === selectedSlot.slotId);
+            if (!slot || slot.status !== 'free') {
+                showToast('Dieser Termin ist leider nicht mehr verfügbar.');
+                return;
+            }
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const service = document.getElementById('book-service').value;
+            const note = document.getElementById('book-note').value.trim();
+
+            try {
+                await guard(() => {
+                    const batch = writeBatch(db);
+                    batch.set(doc(db, 'bookings', slot.id), { name, phone, service, note });
+                    batch.update(doc(db, 'slots', slot.id), { status: 'booked' });
+                    return batch.commit();
+                });
+            } catch { return; }
+
+            document.getElementById('booking-success-text').textContent = `Deine Anfrage für „${service}“ am ${formatDateDE(selectedSlot.dateKey)} um ${selectedSlot.time} Uhr wurde eingetragen. Wir freuen uns auf dich!`;
+            document.getElementById('booking-form-wrapper').classList.add('hidden');
+            document.getElementById('booking-success-view').classList.remove('hidden');
+
+            selectedSlot = null;
+            updateSelectedSlotChip();
+            renderAll();
+            showToast('Termin erfolgreich eingetragen!');
+        }
+
+        function resetBookingForm() {
+            document.getElementById('book-name').value = '';
+            document.getElementById('book-phone').value = '';
+            document.getElementById('book-note').value = '';
+            document.getElementById('booking-success-view').classList.add('hidden');
+            document.getElementById('booking-form-wrapper').classList.remove('hidden');
+        }
+
+        function copyPhone() {
+            const text = state.contactPhone;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Telefonnummer kopiert: ${text}`);
+            } catch (e) {
+                showToast(text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ========================
+        // ADMIN LOGIN & PANEL
+        // ========================
+        function openLoginModal() {
+            if (isAdminLoggedIn) {
+                openAdminPanel();
+                return;
+            }
+            document.getElementById('login-pin-input').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        async function submitAdminLogin(e) {
+            e.preventDefault();
+            try {
+                await signInWithEmailAndPassword(auth, ADMIN_EMAIL, document.getElementById('login-pin-input').value);
+                isAdminLoggedIn = true;
+                closeLoginModal();
+                openAdminPanel();
+                showToast('Willkommen im Admin-Bereich.');
+            } catch {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminPanel() {
+            populateSettingsForm();
+            renderAll();
+            document.getElementById('admin-overlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function logoutAdmin() {
+            if (auth) signOut(auth);
+            isAdminLoggedIn = false;
+            document.getElementById('admin-overlay').classList.add('hidden');
+            document.body.style.overflow = '';
+            showToast('Sicher ausgeloggt.');
+        }
+
+        function setAdminTab(tab) {
+            ['bookings', 'calendar', 'services', 'settings'].forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`tab-panel-${t}`);
+                if (t === tab) {
+                    btn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand text-white shadow-sm';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-ink-muted border border-nude-200 hover:border-rosebrand';
+                    panel.classList.add('hidden');
+                }
+            });
+            renderAll();
+        }
+
+        function renderAdminAllBookings() {
+            const list = [];
+            Object.keys(state.schedule).sort().forEach(key => {
+                (state.schedule[key] || []).forEach(s => {
+                    if (s.status === 'booked' && s.booking) list.push({ key, s });
+                });
+            });
+            document.getElementById('admin-bookings-count').textContent = list.length;
+            const el = document.getElementById('admin-all-bookings');
+            if (list.length === 0) {
+                el.innerHTML = `<p class="text-sm text-ink-muted text-center py-8 bg-nude-50 rounded-2xl">Aktuell keine gebuchten Termine.</p>`;
+                return;
+            }
+            el.innerHTML = list.map(({ key, s }) => `
+                <div class="p-4 sm:p-5 rounded-2xl border border-nude-200 bg-nude-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-sm space-y-0.5">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-rosebrand text-white text-[11px] font-semibold mb-1">${formatDateDE(key)} • ${s.time} Uhr</span>
+                        <p class="text-ink"><strong>${esc(s.booking.name)}</strong> — ${esc(s.booking.service)}</p>
+                        <p class="text-xs text-ink-muted">Tel: ${esc(s.booking.phone)}</p>
+                        ${s.booking.note ? `<p class="text-xs text-ink-subtle italic">Notiz: ${esc(s.booking.note)}</p>` : ''}
+                    </div>
+                    <button onclick="adminCancelBooking('${key}','${s.id}')" class="shrink-0 px-4 py-2 rounded-full bg-white border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50 transition-colors">
+                        Stornieren / Löschen
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminSlots() {
+            document.getElementById('admin-selected-date').textContent = formatDateDE(selectedDateKey);
+            const slots = (state.schedule[selectedDateKey] || []).slice().sort((a, b) => a.time.localeCompare(b.time));
+            const list = document.getElementById('admin-slots-list');
+            if (slots.length === 0) {
+                list.innerHTML = `<p class="text-xs text-ink-muted text-center py-5 bg-nude-50 rounded-2xl">Noch keine Slots für diesen Tag.</p>`;
+                return;
+            }
+            list.innerHTML = slots.map(slot => {
+                if (slot.status === 'booked' && slot.booking) {
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-nude-100/80 border border-rosebrand/30 text-xs space-y-1">
+                            <div class="flex justify-between font-semibold text-ink"><span>${slot.time} Uhr</span><span class="text-rosebrand">Gebucht</span></div>
+                            <p><strong>${esc(slot.booking.name)}</strong> (${esc(slot.booking.phone)})</p>
+                            <p>${esc(slot.booking.service)}</p>
+                            <button onclick="adminCancelBooking('${selectedDateKey}','${slot.id}')" class="mt-2 w-full py-1.5 rounded-full bg-white border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Stornieren & freigeben</button>
+                        </div>`;
+                }
+                const blocked = slot.status === 'blocked';
+                return `
+                    <div class="px-3.5 py-2.5 rounded-2xl border border-nude-200 flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold ${blocked ? 'text-zinc-400 line-through' : 'text-ink'}">${slot.time} Uhr (${blocked ? 'Gesperrt' : 'Frei'})</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="adminToggleBlock('${selectedDateKey}','${slot.id}')" class="px-3 py-1 rounded-full border border-nude-200 hover:bg-nude-100">${blocked ? 'Freigeben' : 'Sperren'}</button>
+                            <button onclick="adminDeleteSlot('${selectedDateKey}','${slot.id}')" class="px-2.5 py-1 rounded-full text-rose-500 hover:bg-rose-50">✕</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderAdminServices() {
+            document.getElementById('admin-services-list').innerHTML = state.services.map(s => `
+                <div class="p-4 rounded-2xl border border-nude-200 bg-nude-50/40 space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" value="${esc(s.name)}" onchange="adminUpdateService('${s.id}','name',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <input type="text" value="${esc(s.price)}" onchange="adminUpdateService('${s.id}','price',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <input type="text" value="${esc(s.duration)}" onchange="adminUpdateService('${s.id}','duration',this.value)" class="px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" value="${esc(s.description)}" onchange="adminUpdateService('${s.id}','description',this.value)" class="flex-1 px-3 py-2 rounded-xl border border-nude-200 text-sm bg-white">
+                        <button onclick="adminDeleteService('${s.id}')" class="px-4 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50">Löschen</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function adminAddSlot(e) {
+            e.preventDefault();
+            const time = document.getElementById('admin-slot-time').value;
+            if ((state.schedule[selectedDateKey] || []).some(s => s.time === time)) {
+                showToast('Diese Uhrzeit existiert bereits.');
+                return;
+            }
+            await guard(() => setDoc(doc(db, 'slots', `${selectedDateKey}_${time.replace(':', '')}`), { date: selectedDateKey, time, status: 'free' }));
+            showToast(`Slot ${time} Uhr hinzugefügt.`);
+        }
+
+        async function adminToggleBlock(key, id) {
+            const s = (state.schedule[key] || []).find(x => x.id === id);
+            if (!s || s.status === 'booked') return;
+            await guard(() => updateDoc(doc(db, 'slots', id), { status: s.status === 'blocked' ? 'free' : 'blocked' }));
+        }
+
+        async function adminDeleteSlot(key, id) {
+            await guard(() => {
+                const batch = writeBatch(db);
+                batch.delete(doc(db, 'slots', id));
+                batch.delete(doc(db, 'bookings', id));
+                return batch.commit();
+            });
+        }
+
+        async function adminCancelBooking(key, id) {
+            await guard(() => {
+                const batch = writeBatch(db);
+                batch.update(doc(db, 'slots', id), { status: 'free' });
+                batch.delete(doc(db, 'bookings', id));
+                return batch.commit();
+            });
+            showToast('Buchung storniert & Termin wieder freigegeben.');
+        }
+
+        async function adminAddService(e) {
+            e.preventDefault();
+            state.services.push({
+                id: `svc-${Date.now()}`,
+                name: document.getElementById('new-svc-name').value.trim(),
+                price: document.getElementById('new-svc-price').value.trim(),
+                duration: document.getElementById('new-svc-duration').value.trim(),
+                description: document.getElementById('new-svc-desc').value.trim()
+            });
+            e.target.reset();
+            renderAll();
+            await persistState();
+            showToast('Neue Leistung gespeichert.');
+        }
+
+        async function adminUpdateService(id, field, val) {
+            const s = state.services.find(x => x.id === id);
+            if (s) {
+                s[field] = val;
+                renderServices();
+                await persistState();
+                showToast('Leistung aktualisiert.');
+            }
+        }
+
+        async function adminDeleteService(id) {
+            state.services = state.services.filter(x => x.id !== id);
+            renderAll();
+            await persistState();
+            showToast('Leistung entfernt.');
+        }
+
+        function populateSettingsForm() {
+            document.getElementById('set-title').value = state.title || '';
+            document.getElementById('set-subtitle').value = state.subtitle || '';
+            document.getElementById('set-notes').value = state.notes || '';
+            document.getElementById('set-contact-name').value = state.contactName || '';
+            document.getElementById('set-contact-email').value = state.contactEmail || '';
+            document.getElementById('set-contact-phone').value = state.contactPhone || '';
+        }
+
+        async function adminSaveSettings(e) {
+            e.preventDefault();
+            state.title = document.getElementById('set-title').value.trim();
+            state.subtitle = document.getElementById('set-subtitle').value.trim();
+            state.notes = document.getElementById('set-notes').value.trim();
+            state.contactName = document.getElementById('set-contact-name').value.trim();
+            state.contactEmail = document.getElementById('set-contact-email').value.trim();
+            state.contactPhone = document.getElementById('set-contact-phone').value.trim();
+            renderTexts();
+            await persistState();
+            showToast('Texte & Kontaktdaten gespeichert.');
+        }
+
+        async function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                showToast('Logo wird verarbeitet...');
+                state.customLogo = await compressImage(file, 400, 0.85);
+                renderLogos();
+                await persistState();
+                showToast('Dein Logo wurde überall aktualisiert!');
+            } catch (err) {
+                showToast('Fehler beim Laden des Bildes.');
+            }
+        }
+
+        async function resetLogo() {
+            state.customLogo = null;
+            renderLogos();
+            await persistState();
+            showToast('Standard-Logo wiederhergestellt.');
+        }
+
+        async function adminChangePin(e) {
+            e.preventDefault();
+            const pw = document.getElementById('new-admin-pin').value;
+            try {
+                await updatePassword(auth.currentUser, pw);
+                e.target.reset();
+                showToast('Passwort geändert.');
+            } catch {
+                showToast('Bitte neu anmelden und erneut versuchen.');
+            }
+        }
+
+        function renderAll() {
+            renderLogos();
+            renderTexts();
+            renderServices();
+            renderCalendars();
+            renderClientSlots();
+            renderAdminAllBookings();
+            renderAdminSlots();
+            renderAdminServices();
+        }
+
+        // Global verfügbar machen
+        window.changeMonth = changeMonth;
+        window.selectDate = selectDate;
+        window.pickSlot = pickSlot;
+        window.selectServiceAndScroll = selectServiceAndScroll;
+        window.submitInlineBooking = submitInlineBooking;
+        window.resetBookingForm = resetBookingForm;
+        window.copyPhone = copyPhone;
+        window.openLoginModal = openLoginModal;
+        window.closeLoginModal = closeLoginModal;
+        window.submitAdminLogin = submitAdminLogin;
+        window.logoutAdmin = logoutAdmin;
+        window.setAdminTab = setAdminTab;
+        window.adminAddSlot = adminAddSlot;
+        window.adminToggleBlock = adminToggleBlock;
+        window.adminDeleteSlot = adminDeleteSlot;
+        window.adminCancelBooking = adminCancelBooking;
+        window.adminAddService = adminAddService;
+        window.adminUpdateService = adminUpdateService;
+        window.adminDeleteService = adminDeleteService;
+        window.adminSaveSettings = adminSaveSettings;
+        window.handleLogoUpload = handleLogoUpload;
+        window.resetLogo = resetLogo;
+        window.adminChangePin = adminChangePin;
+
+        // Start
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
